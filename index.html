@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8590c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Justice">
+<title>Justice</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--sf:#fff;--tx:#1d2025;--mu:#6b7078;--ac:#e8590c;--ln:#dedad3;--ok:#2f9e5b;--warn:#d97706;--err:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--sf:#1f2227;--tx:#f2efe9;--mu:#9aa0a8;--ac:#ff7a1a;--ln:#31353c;--ok:#4cc380;--warn:#fbbf24;--err:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--sf:#1f2227;--tx:#f2efe9;--mu:#9aa0a8;--ac:#ff7a1a;--ln:#31353c;--ok:#4cc380;--warn:#fbbf24;--err:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100dvh;visibility:visible;opacity:1}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;max-width:560px;padding:16px 14px 98px;min-height:100dvh;visibility:visible;opacity:1}
+section{display:block;min-height:60dvh}
+section.hide{display:none!important}
+h1{font-size:22px;font-weight:800;margin:4px 0 12px}
+h2{font-size:16px;font-weight:800;margin:18px 0 8px}
+.sub{color:var(--mu);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav div{display:flex;width:100%;max-width:560px}
+nav button{flex:1;padding:13px 4px;border:0;background:none;color:var(--mu);font:600 12.5px Manrope,sans-serif;cursor:pointer;border-top:3px solid transparent}
+nav button.on{color:var(--ac);border-top-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mh button{background:var(--sf);border:1px solid var(--ln);color:var(--tx);border-radius:8px;width:38px;height:38px;font-size:18px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.dow{font-size:11px;color:var(--mu);text-align:center;padding:2px 0}
+.d{aspect-ratio:1;border:1px solid var(--ln);background:var(--sf);border-radius:8px;color:var(--tx);font:600 14px Manrope,sans-serif;cursor:pointer;position:relative;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.d.e{visibility:hidden}
+.d.t{border-color:var(--ac);color:var(--ac)}
+.d.s{background:var(--ac);color:#fff;border-color:var(--ac)}
+.d.done-day{border-color:#16a34a;background:#16a34a;color:#fff}
+.d.done-day .d-num{color:#fff;font-weight:800}
+.d.s.done-day{background:#15803d;border-color:#fff;color:#fff}
+.d.s.done-day .d-num{color:#fff}
+.big-check-svg{width:22px;height:22px;color:#fff;margin-top:1px;flex:none;pointer-events:none}
+.d.rest-day:not(.done-day){background-color:var(--sf);background-image:repeating-linear-gradient(135deg,rgba(45,48,55,0.58) 0px,rgba(45,48,55,0.58) 2.5px,transparent 2.5px,transparent 7.5px);color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d.rest-day:not(.done-day){background-image:repeating-linear-gradient(135deg,rgba(190,196,206,0.45) 0px,rgba(190,196,206,0.45) 2.5px,transparent 2.5px,transparent 7.5px)}}
+:root[data-theme="dark"] .d.rest-day:not(.done-day){background-image:repeating-linear-gradient(135deg,rgba(190,196,206,0.45) 0px,rgba(190,196,206,0.45) 2.5px,transparent 2.5px,transparent 7.5px)}
+.d.rest-day:not(.done-day) .d-num{visibility:hidden}
+.d.s.rest-day:not(.done-day){border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.dots{position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:center;gap:3px;pointer-events:none}
+.dots i{width:5.5px;height:5.5px;border-radius:50%;background:var(--ok)}
+.dots i.w{background:var(--ok)}
+.d.s .dots i{background:#fff}
+label.ck{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px;cursor:pointer}
+label.ck:last-child{border-bottom:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);cursor:pointer;flex:none}
+select,textarea,input[type=number],input[type=text]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px;font:400 15px Manrope,sans-serif}
+textarea{min-height:76px;resize:vertical}
+.pill{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.pill.ok{background:var(--ok)}
+.pill.mu{background:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:18px;color:var(--ac)}
+.stats span{font-size:11px;color:var(--mu)}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;padding:0 14px}
+summary{padding:13px 0;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--mu);font-size:14px}
+details[open] summary::after{content:"▴"}
+details ul{margin:0 0 12px;padding-left:18px;font-size:14px}
+details li{margin-bottom:5px}
+.warm{border-left:4px solid var(--ac)}
+.ex{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px;align-items:flex-start}
+.ex:last-child{border-bottom:0}
+.hide{display:none!important}
+.ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.set-row{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--ln);border-radius:9px;padding:7px 9px}
+.set-lbl{font-size:12.5px;font-weight:800;min-width:52px}
+.set-in{width:64px!important;padding:6px 5px!important;text-align:center;font-size:13.5px!important;font-weight:600}
+.set-unit{font-size:12px;color:var(--mu)}
+.ex-rest-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;background:var(--bg);border:1px dashed var(--ln);border-radius:10px;flex-wrap:wrap}
+.ex-rest-time{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ac)}
+.lift{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.lift input{width:76px;padding:7px;text-align:center}
+.lift small{color:var(--mu);font-size:12px}
+.cb{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cb .pill{white-space:nowrap}
+.cb p{margin:4px 0 0;font-size:14px}
+.il{display:inline-block;margin-top:6px;margin-right:10px;font-size:13px;font-weight:600;color:var(--ac);text-decoration:none}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:32px;height:32px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:17px;cursor:pointer;font-weight:800}
+input[type=number].pr{width:88px;padding:6px;text-align:center}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 13px;font:800 13.5px Manrope,sans-serif;cursor:pointer}
+.btn-s{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.btn-s:active,.btn:active{opacity:.85}
+.summary-bar{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.have-row{opacity:.55;text-decoration:line-through}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;transition:opacity .2s}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--sf);border:1px solid var(--ln);color:var(--tx);border-radius:99px;padding:6px 12px;font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.clock-box{background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}
+.clock-face-wrap{display:flex;align-items:center;gap:14px}
+.clock-svg{width:68px;height:68px;flex:none;color:var(--ac)}
+.clock-disp{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ac);line-height:1.1}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.modal-card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;width:100%;max-width:540px;max-height:82vh;overflow-y:auto}
+.kcal-box{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:12px;padding:14px;margin:12px 0}
+.kcal-slider{width:100%;accent-color:var(--ac);margin:8px 0 4px;cursor:pointer}
+.scale-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.scale-item{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+.scale-item b{display:block;font-size:15px;color:var(--ac)}
+.scale-item span{font-size:12px;color:var(--mu)}
+@media(min-width:520px){body{max-width:720px}nav div{max-width:720px}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+body{font-size:14px;padding:10px 12px 76px}
+nav button{font-size:10.5px;padding:5px 2px 4px;line-height:1.1}
+nav button i{display:block;font-style:normal;font-size:18px;margin-bottom:1px}
+html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+select,textarea,input[type=number],input[type=text]{font-size:16px}
+.set-in{font-size:16px!important;width:68px!important;padding:5px 6px!important}
+input[type=number].pr{width:88px;font-size:16px}
+h1{font-size:19px;margin:2px 0 8px}h2{font-size:15px;margin:14px 0 6px}
+.card{padding:10px 12px;margin-bottom:8px;border-radius:10px}
+.sub{font-size:12px}.stats span{font-size:11.5px}
+.btn{padding:7px 12px;font-size:13px;min-height:36px}
+.btn-s,.chip{min-height:34px}
+.btn-s{font-size:12px!important;padding:5px 10px!important}
+.chip{padding:5px 11px;font-size:12px}
+.stp button,.mh button{width:36px;height:36px}
+input[type=checkbox]{width:22px;height:22px}
+label.ck{padding:8px 0;font-size:14px}
+.btn.big{padding:8px 12px;font-size:13.5px;border-radius:9px}
+.chip.big{padding:5px 12px;font-size:12.5px}
+.meal-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.mb{height:38px;border-radius:10px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);font:800 15px Manrope,sans-serif;cursor:pointer}
+.mb.on{background:var(--ok);border-color:var(--ok);color:#fff}
+details.card.sec{padding:6px 12px}
+details.card.sec>summary{font-weight:800;font-size:14px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details.card.sec[open]>summary{margin-bottom:6px}
+#rest-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(54px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;background:var(--tx);color:var(--bg);border-radius:12px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.28);max-width:calc(100% - 24px)}
+#rest-bar.hide{display:none}
+body:not([data-view="wo"]) #rest-bar{display:none!important}
+.d.meals-done{outline:2px solid var(--ok);outline-offset:-2px}
+#rest-bar .rb-t{font:800 20px Manrope,sans-serif;font-variant-numeric:tabular-nums;min-width:50px}
+#rest-bar .rb-l{font-size:11px;opacity:.7}
+#rest-bar button{border:0;border-radius:8px;background:rgba(127,127,127,.35);color:inherit;font:700 12px Manrope,sans-serif;padding:6px 9px;min-height:30px;cursor:pointer}
+#rest-bar.rb-done{background:var(--ok);color:#fff}
+</style>
+</head>
+<body>
+<div id="toast" class="toast hide"></div>
+<div id="modal" class="modal-bg hide" role="dialog" aria-modal="true"></div>
+<section id="v-today"></section>
+<section id="v-cal" class="hide"></section>
+<section id="v-wo" class="hide"></section>
+<section id="v-diet" class="hide"></section>
+<section id="v-shop" class="hide"></section>
+<nav><div>
+<button data-v="today" class="on"><i>🏠</i>Σήμερα</button>
+<button data-v="cal"><i>📅</i>Ημερολόγιο</button>
+<button data-v="wo"><i>🏋️</i>Προπόνηση</button>
+<button data-v="diet"><i>🍽️</i>Διατροφή</button>
+<button data-v="shop"><i>🛒</i>Ψώνια</button>
+</div></nav>
+
+<script>
+const MEALS=["Γεύμα 1","Γεύμα 2","Γεύμα 3","Γεύμα 4","Γεύμα 5"];
+const MONTHS=["Ιανουάριος","Φεβρουάριος","Μάρτιος","Απρίλιος","Μάιος","Ιούνιος","Ιούλιος","Αύγουστος","Σεπτέμβριος","Οκτώβριος","Νοέμβριος","Δεκέμβριος"];
+const DOW=["Δε","Τρ","Τε","Πε","Πα","Σα","Κυ"];
+
+const WO={
+1:{t:"1η μέρα · Στήθος / Ώμοι / Τρικέφαλα",g:[
+ ["Στήθος",["Εκτάσεις στήθους σε μηχάνημα (Fly)","Πιέσεις σε επικλινές μηχάνημα ή στο Smith"]],
+ ["Ώμοι",["Πιέσεις ώμων σε μηχάνημα ή στρατιωτικές πιέσεις αν δεν υπάρχει","Πλάγιες εκτάσεις σε μηχάνημα ή στην τροχαλία, ένα-ένα χέρι","Οπίσθιες εκτάσεις ώμων σε μηχάνημα (Reverse Fly) ή με αλτήρες σε πάγκο"]],
+ ["Τρικέφαλα",["Πιέσεις τρικεφάλων με ίσια λαβή στην τροχαλία"]]]},
+2:{t:"2η μέρα · Πλάτη / Δικέφαλα / Κοιλιακοί",g:[
+ ["Πλάτη",["Έλξεις τροχαλίας με ανοιχτή λαβή (Pulldown)","Κωπηλατική σε μηχάνημα (έως 2 διαφορετικές λαβές)","Face Pulls στην τροχαλία με σχοινί","Καθιστή κωπηλατική στην τροχαλία με κλειστή λαβή"]],
+ ["Δικέφαλα",["Κάμψεις δικεφάλων σε μηχάνημα με μαξιλάρι"]],
+ ["Κοιλιακοί",["Κοιλιακοί σε μηχάνημα, αν υπάρχει, αλλιώς σε πάγκο"]]]},
+3:{t:"3η μέρα · Πόδια",warm:"Ζέσταμα 10–15 λεπτά: περπάτημα σε ανηφόρα με σταδιακό ανέβασμα της έντασης / κλίσης περίπου κάθε 2 λεπτά, μέχρι γρήγορο περπάτημα. Δεν τρέχουμε.",g:[
+ ["Άσκηση",["Εκτάσεις τετρακεφάλων στο μηχάνημα","Κάμψεις μηριαίων δικεφάλων, καθιστές ή ξαπλωτές στο μηχάνημα","Πρέσα ή κάθισμα: ελεγχόμενη κίνηση σε όλο το άνετο εύρος","Γάμπες σε μηχάνημα, στην πρέσα ή όρθια σε κατάλληλο μηχάνημα","Προσαγωγές / απαγωγές: μία εβδομάδα προσαγωγές, την επόμενη απαγωγές","Υπερεκτάσεις ραχιαίων στο μηχάνημα, χωρίς έξτρα βάρος"]]]}
+};
+
+const DIET=[
+["01 Πρωτεΐνη · ≈130 kcal · επίλεξε 1",[
+ "80 g κοτόπουλο φιλέτο στήθος / γαλοπούλα (ψημένο)",
+ "70 g μοσχάρι άπαχο (ψημένο)",
+ "80 g ψαρονέφρι (ψημένο)",
+ "70 g μπιφτέκι άπαχο (μόνο κιμάς + μπαχαρικά)",
+ "120 g λευκό άπαχο ψάρι (ψημένο)",
+ "110 g τόνος σε νερό (στραγγισμένος)",
+ "130 g γαρίδα (ψημένη)",
+ "90 g χταπόδι (ψημένο)",
+ "285 g ασπράδι αυγού (παστεριωμένο)",
+ "35 g πρωτεΐνη σε σκόνη",
+ "225 g γιαούρτι στραγγιστό 0% (~10 g πρωτεΐνης / 100 g)",
+ "Ολόκληρο αυγό: 1 αυγό + 130 g ασπράδι (εδώ δεν προσθέτεις ξεχωριστό λιπαρό)"
+]],
+["02 Λιπαρά · ≈45 kcal · επίλεξε 1",[
+ "5 g ελαιόλαδο",
+ "9 g βούτυρο ξηρών καρπών",
+ "9 g ξηροί καρποί",
+ "35 g αβοκάντο (σάρκα)",
+ "9 g μαύρη σοκολάτα ≥70% κακάο"
+]],
+["03 Υδατάνθρακας · ≈108 kcal · επίλεξε 1",[
+ "30 g ρύζι / ρυζάλευρο (ωμή ζύγιση) — basmati ή parboiled",
+ "30 g ρυζογκοφρέτες",
+ "30 g μακαρόνια (ωμή ζύγιση) — προτίμηση ολικής",
+ "30 g βρώμη",
+ "135 g πατάτα (ωμή ζύγιση)",
+ "130 g γλυκοπατάτα (ωμή ζύγιση)",
+ "30 g κινόα / φαγόπυρο / κεχρί (ωμή ζύγιση)",
+ "45 g ψωμί / πίτα — τελευταία επιλογή",
+ "Φρούτο: ποσότητα ≈108 kcal ανά γεύμα",
+ "Όσπρια (φακές / φασόλια / ρεβίθια): 30 g ωμή ζύγιση ≈105 kcal"
+]],
+["04 Λαχανικά · ≈35 kcal · 100 g συνολικά",[
+ "Σπανάκι, Ρόκα, Μαρούλι, Αγγούρι, Κουνουπίδι, Μπρόκολο, Λάχανο, Καρότο, Πιπεριά",
+ "Επιλογής σου, ακόμα και συνδυαστικά, αρκεί να βγαίνουν συνολικά 100 g. Αλάτι, λεμόνι και ξίδι: ΟΚ."
+]],
+["05 Dressings + Toppings · προαιρετικά",[
+ "Γλυκόζινη Uncle Ben's χωρίς ζάχαρη (μπλε)",
+ "Heinz Ketchup Zero Added Sugar",
+ "Διατροφική μαγιά — έως 5 g ανά γεύμα",
+ "Οποιαδήποτε σάλτσα / dressing με λιγότερο από 50 kcal / 100 g"
+]]
+];
+
+const ING={
+  chicken:['Κοτόπουλο φιλέτο στήθος (ωμό / ψημένο)','kg',1.3,'Κρέας & Ψάρι'],
+  turkey:['Γαλοπούλα φιλέτο (ωμό / ψημένο)','kg',1.3,'Κρέας & Ψάρι'],
+  pork:['Ψαρονέφρι (ωμό / ψημένο)','kg',1.3,'Κρέας & Ψάρι'],
+  beef:['Μοσχάρι άπαχο / κιμάς (ωμός / ψημένος)','kg',1.3,'Κρέας & Ψάρι'],
+  fish:['Λευκό άπαχο ψάρι (ωμό / ψημένο)','kg',1.3,'Κρέας & Ψάρι'],
+  shrimp:['Γαρίδες (ωμές / ψημένες)','kg',1.3,'Κρέας & Ψάρι'],
+  octopus:['Χταπόδι (ωμό / ψημένο)','kg',1.3,'Κρέας & Ψάρι'],
+  tuna:['Τόνος σε νερό (στραγγισμένος)','kg',1,'Κρέας & Ψάρι'],
+  eggw:['Ασπράδι αυγού (παστεριωμένο)','kg',1,'Γαλακτοκομικά & Αυγά'],
+  egg:['Αυγά ολόκληρα (νωπά)','τεμ',1,'Γαλακτοκομικά & Αυγά'],
+  yog:['Γιαούρτι στραγγιστό 0%','kg',1,'Γαλακτοκομικά & Αυγά'],
+  whey:['Πρωτεΐνη σε σκόνη','kg',1,'Συμπληρώματα & Ξηρά'],
+  lentils:['Φακές (ωμή ζύγιση)','kg',1,'Συμπληρώματα & Ξηρά'],
+  legumes:['Όσπρια / κινόα (ωμή ζύγιση)','kg',1,'Συμπληρώματα & Ξηρά'],
+  rice:['Ρύζι basmati / parboiled (ωμή ζύγιση)','kg',1,'Συμπληρώματα & Ξηρά'],
+  pasta:['Μακαρόνια ολικής (ωμή ζύγιση)','kg',1,'Συμπληρώματα & Ξηρά'],
+  oats:['Βρώμη (ωμή ζύγιση)','kg',1,'Συμπληρώματα & Ξηρά'],
+  cakes:['Ρυζογκοφρέτες','kg',1,'Συμπληρώματα & Ξηρά'],
+  bread:['Ψωμί / πίτα','kg',1,'Συμπληρώματα & Ξηρά'],
+  oil:['Ελαιόλαδο','lt',1,'Συμπληρώματα & Ξηρά'],
+  nuts:['Ξηροί καρποί','kg',1,'Συμπληρώματα & Ξηρά'],
+  nbut:['Βούτυρο ξηρών καρπών','kg',1,'Συμπληρώματα & Ξηρά'],
+  choc:['Μαύρη σοκολάτα ≥70%','kg',1,'Συμπληρώματα & Ξηρά'],
+  potato:['Πατάτα (ωμή ζύγιση)','kg',1,'Λαχανικά & Φρούτα'],
+  sweetp:['Γλυκοπατάτα (ωμή ζύγιση)','kg',1,'Λαχανικά & Φρούτα'],
+  avo:['Αβοκάντο σάρκα','kg',1,'Λαχανικά & Φρούτα'],
+  fruit:['Φρούτο (π.χ. μπανάνα)','kg',1,'Λαχανικά & Φρούτα'],
+  broc:['Μπρόκολο / κουνουπίδι','kg',1,'Λαχανικά & Φρούτα'],
+  spin:['Σπανάκι / ρόκα','kg',1,'Λαχανικά & Φρούτα'],
+  salad:['Σαλάτα (μαρούλι / αγγούρι)','kg',1,'Λαχανικά & Φρούτα'],
+  carrot:['Καρότο / πιπεριά / λάχανο','kg',1,'Λαχανικά & Φρούτα']
+};
+
+const CUSTOM_P=[
+  {id:'chicken',label:'80 g κοτόπουλο φιλέτο (ψημένο)',ing:'chicken',q:80},
+  {id:'turkey',label:'80 g γαλοπούλα φιλέτο (ψημένο)',ing:'turkey',q:80},
+  {id:'beef',label:'70 g μοσχάρι άπαχο / κιμάς (ψημένο)',ing:'beef',q:70},
+  {id:'pork',label:'80 g ψαρονέφρι (ψημένο)',ing:'pork',q:80},
+  {id:'fish',label:'120 g λευκό ψάρι (ψημένο)',ing:'fish',q:120},
+  {id:'tuna',label:'110 g τόνος σε νερό (στραγγισμένος)',ing:'tuna',q:110},
+  {id:'shrimp',label:'130 g γαρίδα (ψημένη)',ing:'shrimp',q:130},
+  {id:'octopus',label:'90 g χταπόδι (ψημένο)',ing:'octopus',q:90},
+  {id:'eggw',label:'285 g ασπράδι αυγού (παστεριωμένο)',ing:'eggw',q:285},
+  {id:'whey',label:'35 g πρωτεΐνη σε σκόνη',ing:'whey',q:35},
+  {id:'yog',label:'225 g γιαούρτι στραγγιστό 0%',ing:'yog',q:225},
+  {id:'whole_egg',label:'1 αυγό + 130 g ασπράδι (χωρίς έξτρα λιπαρό)',ing:'egg',q:1,extraEggw:130,noFat:true}
+];
+const CUSTOM_C=[
+  {id:'rice',label:'30 g ρύζι (ωμή ζύγιση)',ing:'rice',q:30},
+  {id:'pasta',label:'30 g μακαρόνια (ωμή ζύγιση)',ing:'pasta',q:30},
+  {id:'oats',label:'30 g βρώμη (ωμή ζύγιση)',ing:'oats',q:30},
+  {id:'potato',label:'135 g πατάτα (ωμή ζύγιση)',ing:'potato',q:135},
+  {id:'sweetp',label:'130 g γλυκοπατάτα (ωμή ζύγιση)',ing:'sweetp',q:130},
+  {id:'lentils',label:'30 g φακές (ωμή ζύγιση)',ing:'lentils',q:30},
+  {id:'legumes',label:'30 g όσπρια / κινόα (ωμή ζύγιση)',ing:'legumes',q:30},
+  {id:'cakes',label:'30 g ρυζογκοφρέτες',ing:'cakes',q:30},
+  {id:'bread',label:'45 g ψωμί / πίτα',ing:'bread',q:45},
+  {id:'fruit',label:'120 g φρούτο (≈108 kcal)',ing:'fruit',q:120}
+];
+const CUSTOM_F=[
+  {id:'oil',label:'5 g ελαιόλαδο',ing:'oil',q:5},
+  {id:'nuts',label:'9 g ξηροί καρποί',ing:'nuts',q:9},
+  {id:'nbut',label:'9 g βούτυρο ξηρών καρπών',ing:'nbut',q:9},
+  {id:'avo',label:'35 g αβοκάντο (σάρκα)',ing:'avo',q:35},
+  {id:'choc',label:'9 g μαύρη σοκολάτα ≥70%',ing:'choc',q:9},
+  {id:'none',label:'Χωρίς επιπλέον λιπαρό',ing:null,q:0}
+];
+const CUSTOM_V=[
+  {id:'broc',label:'100 g μπρόκολο / κουνουπίδι',ing:'broc',q:100},
+  {id:'spin',label:'100 g σπανάκι / ρόκα',ing:'spin',q:100},
+  {id:'salad',label:'100 g σαλάτα (μαρούλι / αγγούρι)',ing:'salad',q:100},
+  {id:'carrot',label:'100 g καρότο / πιπεριά / λάχανο',ing:'carrot',q:100},
+  {id:'none',label:'0 g λαχανικά σε αυτό το γεύμα',ing:null,q:0}
+];
+
+const BASE_MEALS={
+  'Pancakes βρώμης με ασπράδι':{
+    cat:'Πρωινό',
+    desc:'30 g βρώμη (ωμή ζύγιση), 1 αυγό + 130 g ασπράδι (παστεριωμένο), κανέλα. Τα λιπαρά του αυγού μετρούν στη θέση λιπαρών.',
+    r:{oats:30,egg:1,eggw:130}
+  },
+  'Γιαούρτι με βρώμη και ξηρούς καρπούς':{
+    cat:'Πρωινό',
+    desc:'225 g γιαούρτι στραγγιστό 0%, 30 g βρώμη (ωμή ζύγιση), 9 g ξηροί καρποί.',
+    r:{yog:225,oats:30,nuts:9}
+  },
+  'Ομελέτα με ασπράδια και ρυζογκοφρέτες':{
+    cat:'Πρωινό',
+    desc:'1 αυγό + 130 g ασπράδι (παστεριωμένο), 30 g ρυζογκοφρέτες, 100 g σπανάκι.',
+    r:{egg:1,eggw:130,cakes:30,spin:100}
+  },
+  'Shake πρωτεΐνης με βρώμη':{
+    cat:'Πρωινό',
+    desc:'35 g πρωτεΐνη σε σκόνη, 30 g βρώμη (ωμή ζύγιση), 9 g βούτυρο ξηρών καρπών.',
+    r:{whey:35,oats:30,nbut:9}
+  },
+  'Γιαούρτι με φρούτο και ξηρούς καρπούς':{
+    cat:'Πρωινό',
+    desc:'225 g γιαούρτι στραγγιστό 0%, 120 g φρούτο (≈108 kcal), 9 g ξηροί καρποί.',
+    r:{yog:225,fruit:120,nuts:9}
+  },
+  'Κοτόπουλο με φακές και σπανάκι':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g κοτόπουλο φιλέτο (ψημένο), 30 g φακές (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σπανάκι.',
+    r:{chicken:80,lentils:30,oil:5,spin:100}
+  },
+  'Κοτόπουλο λεμονάτο με πατάτες φούρνου':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g κοτόπουλο φιλέτο (ψημένο), 135 g πατάτα (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g καρότο / πιπεριά, λεμόνι.',
+    r:{chicken:80,potato:135,oil:5,carrot:100}
+  },
+  'Κοτόπουλο με ρύζι και μπρόκολο':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g κοτόπουλο φιλέτο (ψημένο), 30 g ρύζι basmati (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g μπρόκολο.',
+    r:{chicken:80,rice:30,oil:5,broc:100}
+  },
+  'Κοτόπουλο με μακαρόνια και σπανάκι':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g κοτόπουλο φιλέτο (ψημένο), 30 g μακαρόνια ολικής (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σπανάκι.',
+    r:{chicken:80,pasta:30,oil:5,spin:100}
+  },
+  'Γαλοπούλα με ρύζι και σαλάτα':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g γαλοπούλα φιλέτο (ψημένο), 30 g ρύζι (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σαλάτα.',
+    r:{turkey:80,rice:30,oil:5,salad:100}
+  },
+  'Ψαρονέφρι με γλυκοπατάτα και μπρόκολο':{
+    cat:'Κύρια Γεύματα',
+    desc:'80 g ψαρονέφρι (ψημένο), 130 g γλυκοπατάτα (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g μπρόκολο.',
+    r:{pork:80,sweetp:130,oil:5,broc:100}
+  },
+  'Μπιφτέκι μοσχάρι με πατάτες και σαλάτα':{
+    cat:'Κύρια Γεύματα',
+    desc:'70 g μπιφτέκι άπαχο (ψημένο), 135 g πατάτα (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σαλάτα.',
+    r:{beef:70,potato:135,oil:5,salad:100}
+  },
+  'Γαρίδες με μακαρόνια και ρόκα':{
+    cat:'Κύρια Γεύματα',
+    desc:'130 g γαρίδα (ψημένη), 30 g μακαρόνια (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σπανάκι / ρόκα.',
+    r:{shrimp:130,pasta:30,oil:5,spin:100}
+  },
+  'Λευκό ψάρι με ρύζι και λάχανο':{
+    cat:'Βραδινό',
+    desc:'120 g λευκό ψάρι (ψημένο), 30 g ρύζι (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g καρότο / λάχανο.',
+    r:{fish:120,rice:30,oil:5,carrot:100}
+  },
+  'Μακαρονοσαλάτα με τόνο':{
+    cat:'Βραδινό',
+    desc:'110 g τόνος σε νερό (στραγγισμένος), 30 g μακαρόνια (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σαλάτα.',
+    r:{tuna:110,pasta:30,oil:5,salad:100}
+  },
+  'Σαλάτα τόνου με ρυζογκοφρέτες':{
+    cat:'Βραδινό',
+    desc:'110 g τόνος σε νερό (στραγγισμένος), 30 g ρυζογκοφρέτες, 35 g αβοκάντο, 100 g σαλάτα.',
+    r:{tuna:110,cakes:30,avo:35,salad:100}
+  },
+  'Ψαρονέφρι με σαλάτα και ρύζι':{
+    cat:'Βραδινό',
+    desc:'80 g ψαρονέφρι (ψημένο), 30 g ρύζι (ωμή ζύγιση), 5 g ελαιόλαδο, 100 g σαλάτα.',
+    r:{pork:80,rice:30,oil:5,salad:100}
+  }
+};
+
+const DP={
+  'Κοτόπουλο με ρύζι και μπρόκολο':5,
+  'Κοτόπουλο λεμονάτο με πατάτες φούρνου':4,
+  'Κοτόπουλο με φακές και σπανάκι':3,
+  'Γαλοπούλα με ρύζι και σαλάτα':3,
+  'Λευκό ψάρι με ρύζι και λάχανο':3,
+  'Μακαρονοσαλάτα με τόνο':3,
+  'Γιαούρτι με βρώμη και ξηρούς καρπούς':4,
+  'Pancakes βρώμης με ασπράδι':3,
+  'Ομελέτα με ασπράδια και ρυζογκοφρέτες':2,
+  'Ψαρονέφρι με γλυκοπατάτα και μπρόκολο':2,
+  'Μπιφτέκι μοσχάρι με πατάτες και σαλάτα':3
+};
+
+let S={};
+try{S=JSON.parse(localStorage.getItem("justice-v1")||"{}")||{} }catch(e){S={}}
+S.days=S.days||{};
+S.have=S.have||{};
+S.bought=S.bought||{};
+S.prices=S.prices||{};
+S.lifts=S.lifts||{};
+S.clips=S.clips||{};
+S.customMeals=S.customMeals||{};
+function soft(fn){setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))fn()},0)}
+function isEmptyDay(D){return !(D.dayCheck||D.note||D.kg||D.steps||D.hr||D.woDur||D.wo||(D.done&&D.done.length)||(D.meals||[]).some(x=>x))}
+function pruneDays(keep){for(const k in S.days){if(k!==keep&&isEmptyDay(S.days[k]))delete S.days[k]}}
+function normS(){
+  ["days","have","bought","prices","lifts","clips","customMeals","photos"].forEach(k=>{if(!S[k]||typeof S[k]!=="object"||Array.isArray(S[k]))S[k]={}});
+  S.targetKcal=Math.max(1200,Math.min(5000,Number(S.targetKcal)||1595));
+  S.saladGrams=[100,150,200].includes(Number(S.saladGrams))?Number(S.saladGrams):100;
+  for(const k in S.days){const D=S.days[k];
+    if(!D||typeof D!=="object"){delete S.days[k];continue}
+    if(!Array.isArray(D.meals))D.meals=[0,0,0,0,0];
+    while(D.meals.length<5)D.meals.push(0);
+    if(!Array.isArray(D.done))D.done=[];
+    ["note","kg","steps","hr"].forEach(f=>{if(D[f]==null)D[f]=""});
+    D.wo=D.wo==null?"":String(D.wo);D.dayCheck=!!D.dayCheck&&D.wo!==""&&D.wo!=="rest"}
+}
+normS();
+
+function allMeals(){return Object.assign({},BASE_MEALS,S.customMeals||{})}
+function mealNames(){return Object.keys(allMeals())}
+
+function save(){try{S._ts=Date.now();localStorage.setItem("justice-v1",JSON.stringify(S))}catch(e){}if(window.__push)window.__push()}
+const pad=n=>String(n).padStart(2,"0");
+const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const now=new Date();
+let vy=now.getFullYear(),vm=now.getMonth(),sel=key(now.getFullYear(),now.getMonth(),now.getDate());
+let woFilter=1;
+let shopHideHave=false;
+let swapTargetMeal=null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function toast(msg){
+  const t=$("#toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.remove("hide");
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.classList.add("hide"),2300);
+}
+
+let audioCtx=null;
+function playRingBell(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const nowT=audioCtx.currentTime;
+    [0,0.16].forEach(offset=>{
+      const osc=audioCtx.createOscillator();
+      const osc2=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type='sine';
+      osc2.type='triangle';
+      osc.frequency.setValueAtTime(1760,nowT+offset);
+      osc2.frequency.setValueAtTime(2637,nowT+offset);
+      gain.gain.setValueAtTime(0.001,nowT+offset);
+      gain.gain.exponentialRampToValueAtTime(0.28,nowT+offset+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008,nowT+offset+0.55);
+      osc.connect(gain);osc2.connect(gain);gain.connect(audioCtx.destination);
+      osc.start(nowT+offset);osc2.start(nowT+offset);
+      osc.stop(nowT+offset+0.58);osc2.stop(nowT+offset+0.58);
+    });
+  }catch(e){}
+}
+
+/* Silent Workout Clock */
+let woSec=0,woRunning=false,woInterval=null;
+function formatClock(s){
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  return h>0?`${h}:${pad(m)}:${pad(sec)}`:`${pad(m)}:${pad(sec)}`;
+}
+function updateWoClockUI(){
+  const d=$("#wo-clock-disp"),b=$("#wo-clock-toggle");
+  if(d)d.textContent=formatClock(woSec);
+  if(b)b.textContent=woRunning?"⏸ Παύση":"▶ Έναρξη";
+}
+function toggleWoClock(){
+  if(woRunning){
+    clearInterval(woInterval);woRunning=false;updateWoClockUI();
+  }else{
+    woRunning=true;updateWoClockUI();{const D0=dayData(sel);if(!D0.wo){D0.wo=String(woFilter||1);save()}}
+    const b0=woSec,t0=Date.now();woInterval=setInterval(()=>{woSec=b0+Math.floor((Date.now()-t0)/1000);updateWoClockUI()},1000);
+  }
+}
+function resetWoClock(){
+  clearInterval(woInterval);woRunning=false;woSec=0;updateWoClockUI();
+}
+
+/* Per-exercise Rest Timer with 1-minute ring-box bell */
+const exTimers={};
+function getExTimer(ex){
+  if(!exTimers[ex])exTimers[ex]={sec:0,running:false,interval:null,lastBellMin:0};
+  return exTimers[ex];
+}
+function updateSingleExRestUI(ex){
+  const t=getExTimer(ex);
+  const safeId=btoa(unescape(encodeURIComponent(ex))).replace(/[^a-zA-Z0-9]/g,'');
+  const disp=document.getElementById('rt-'+safeId);
+  const btn=document.getElementById('rb-'+safeId);
+  if(disp)disp.textContent=formatClock(t.sec);
+  if(btn)btn.textContent=t.running?"⏸ Παύση":"▶ Rest";
+}
+function toggleExRest(ex){
+  const t=getExTimer(ex);
+  if(t.running){
+    clearInterval(t.interval);t.running=false;updateSingleExRestUI(ex);
+  }else{
+    playRingBell();
+    t.running=true;updateSingleExRestUI(ex);
+    const b0=t.sec,t0=Date.now();
+    t.interval=setInterval(()=>{
+      t.sec=b0+Math.floor((Date.now()-t0)/1000);
+      if(t.sec>=120 && Math.floor(t.sec/120)>Math.floor(t.lastBellMin/120)){
+        t.lastBellMin=t.sec;
+        playRingBell();
+        toast(`🔔 ${Math.floor(t.sec/60)} λεπτά διαλείμματος!`);
+      }
+      updateSingleExRestUI(ex);
+    },1000);
+  }
+}
+function resetExRest(ex){
+  const t=getExTimer(ex);
+  clearInterval(t.interval);t.running=false;t.sec=0;t.lastBellMin=0;
+  updateSingleExRestUI(ex);
+}
+
+function dayData(k){return S.days[k]=S.days[k]||{meals:[0,0,0,0,0],wo:"",done:[],note:"",kg:"",steps:"",hr:"",dayCheck:false}}
+
+function isDayCompleted(k){
+  const D=S.days[k];
+  return !!(D&&D.dayCheck&&D.wo&&D.wo!=="rest");
+}
+
+function weeklyAvgWeight(){
+  const refDate=new Date(sel+"T12:00:00");
+  const weights=[];
+  for(let i=0;i<7;i++){
+    const dt=new Date(refDate);
+    dt.setDate(refDate.getDate()-i);
+    const k=key(dt.getFullYear(),dt.getMonth(),dt.getDate());
+    const val=parseFloat(S.days[k]&&S.days[k].kg);
+    if(!isNaN(val)&&val>0)weights.push(val);
+  }
+  if(!weights.length)return "–";
+  const avg=(weights.reduce((a,b)=>a+b,0)/weights.length).toFixed(1).replace(".",",");
+  return `${avg} kg · ${weights.length} μετρ.`;
+}
+
+function streakStats(){
+  const ks=Object.keys(S.days);
+  const mk0=`${vy}-${pad(vm+1)}`;const wo=ks.filter(k=>k.startsWith(mk0)&&isDayCompleted(k)).length;const planned=ks.filter(k=>k.startsWith(mk0)&&S.days[k].wo&&S.days[k].wo!=="rest").length;
+  const meals=ks.filter(k=>k.startsWith(`${vy}-${pad(vm+1)}`)).reduce((a,k)=>a+S.days[k].meals.filter(x=>x).length,0);
+  return [wo,meals,weeklyAvgWeight(),planned];
+}
+
+function renderCal(){
+  const v=$("#v-cal");if(!v)return;pruneDays(sel);
+  const first=new Date(vy,vm,1);const off=(first.getDay()+6)%7;const n=new Date(vy,vm+1,0).getDate();
+  const tk=key(now.getFullYear(),now.getMonth(),now.getDate());
+  let g=DOW.map(x=>`<div class="dow">${x}</div>`).join("")+'<div class="d e"></div>'.repeat(off);
+  const bigTickSVG=`<svg class="big-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>`;
+  for(let d=1;d<=n;d++){
+    const k=key(vy,vm,d);const D=S.days[k];let dots="";
+    const isRest=!!(D&&D.wo==="rest");
+    const hasWo=!!(D&&D.wo&&D.wo!=="rest");
+    if(D){if(hasWo)dots+='<i class="w"></i>';if(D.meals.some(x=>x))dots+=D.meals.every(x=>x)?'<i style="width:8px;height:8px;background:var(--ok)"></i>':'<i></i>'}
+    const checked=isDayCompleted(k);
+    let centerIcon="";
+    if(checked){centerIcon=bigTickSVG}
+    g+=`<div class="d${k===tk?" t":""}${k===sel?" s":""}${checked?" done-day":""}${D&&D.meals&&D.meals.every(x=>x)?" meals-done":""}${isRest?" rest-day":""}" data-k="${k}" role="button" tabindex="0" aria-label="${d} ${MONTHS[vm]}"><span class="d-num">${d}</span>${centerIcon}<span class="dots">${dots}</span></div>`;
+  }
+  const st=streakStats();
+  const mk=`${vy}-${pad(vm+1)}`;
+  const mkeys=Object.keys(S.days).filter(k=>k.startsWith(mk));
+  const av=f=>{const v2=mkeys.map(k=>+S.days[k][f]).filter(x=>x>0);return v2.length?Math.round(v2.reduce((a,b)=>a+b,0)/v2.length).toLocaleString('el-GR'):'–'};
+  const dn=mkeys.filter(k=>+S.days[k].steps>0).length;
+  const D=dayData(sel);
+  const [sy,sm,sd]=sel.split("-").map(Number);
+  const mCount=D.meals.filter(x=>x).length;
+  const wopts=`<option value=""${!D.wo?" selected":""}>Καμία επιλογή</option><option value="rest"${D.wo==="rest"?" selected":""}>Ξεκούραση</option>`+[1,2,3].map(i=>`<option value="${i}"${D.wo==i?" selected":""}>${WO[i].t}</option>`).join("");
+  const exs=(D.wo&&WO[D.wo])?WO[D.wo].g.flatMap(x=>x[1]):[];
+  const woLabel=D.wo==="rest"?"Ξεκούραση":(D.wo&&WO[D.wo]?WO[D.wo].t.split("·")[0].trim():"Χωρίς προπόνηση");
+  const statusText=`${mCount}/5 γεύματα (${Math.round(mCount*(Number(S.targetKcal)||1595)/5).toLocaleString('el-GR')} kcal) · ${woLabel}`;
+
+  const mealBtn=mCount===5
+    ?`<button type="button" class="btn-s" id="clear-meals">✕ Αφαίρεση όλων</button>`
+    :`<button type="button" class="btn-s" id="all-meals">✓ Όλα τα γεύματα</button>`;
+
+  v.innerHTML=`
+  <div class="row">
+    <h1>Justice</h1>
+    ${sel!==tk?`<button class="btn-s" id="go-today">Σήμερα</button>`:""}
+  </div>
+  <div class="row mh"><button id="pm" aria-label="Προηγούμενος μήνας">‹</button><b>${MONTHS[vm]} ${vy}</b><button id="nm" aria-label="Επόμενος μήνας">›</button></div>
+  <div class="grid">${g}</div>
+  <p class="sub"><span style="color:var(--ok)">●●</span> προπόνηση &amp; γεύματα &nbsp; <span style="color:#16a34a;font-weight:800">■</span> προπόνηση ✓ &nbsp; <span style="color:var(--mu);font-weight:800">╲╲</span> ξεκούραση</p>
+  <div class="stats">
+    <div><b>${st[0]}<small style="font-weight:600;color:var(--mu)"> /${st[3]}</small></b><span>✓ προπονήσεις μήνα</span></div>
+    <div><b>${st[1]}</b><span>γεύματα μήνα</span></div>
+    <div style="border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sf))"><b style="color:var(--ok)">${st[2]}</b><span>μ.ό. βάρους 7 ημ.</span></div>
+  </div>
+  <div class="stats" style="margin-top:8px">
+    <div><b>${av('steps')}</b><span>μ.ό. βημάτων</span></div>
+    <div><b>${av('hr')}</b><span>μ.ό. παλμών</span></div>
+    <div><b>${dn}</b><span>ημέρες καταγραφής</span></div>
+  </div>
+
+  <h2>${sd} ${MONTHS[sm-1]} ${sy} ${sel===tk?'<span class="pill" style="margin-left:6px">Σήμερα</span>':''}</h2>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:6px">
+      <span class="sub">Προπόνηση ${D.woDur?`<span class="pill ok" style="margin-left:4px">⏱ ${esc(D.woDur)}</span>`:""}</span>
+      ${(D.wo&&D.wo!=="rest")?`<button type="button" class="btn-s" id="jump-wo-btn" style="padding:4px 9px;font-size:12px">Άνοιγμα στην Προπόνηση →</button>`:""}
+    </div>
+    <select id="wsel">${wopts}</select>
+    ${exs.length?`<div style="margin-top:8px">${exs.map((e,i)=>{
+      const lh=(S.lifts&&S.lifts[e])||[];
+      const entry=lh.find(x=>x.d===sel)||[...lh].reverse().find(x=>x.a||x.b);
+      const liftBadge=entry&&(entry.a||entry.b)?`<div class="sub" style="font-size:12px;margin-top:2px">🏋️ ${esc(entry.ra||'15-20')} reps @ <b>${esc(entry.a||'–')} kg</b> · ${esc(entry.rb||'8-15')} reps @ <b>${esc(entry.b||'–')} kg</b></div>`:"";
+      return `<label class="ck" style="align-items:flex-start"><input type="checkbox" data-ex="${i}"${D.done.includes(i)?" checked":""} style="margin-top:2px"><div style="flex:1"><div>${esc(e)}</div>${liftBadge}</div></label>`;
+    }).join("")}</div>`:""}
+  </div>
+
+  ${(D.wo&&D.wo!=="rest")?`<button type="button" class="btn big" id="day-done" style="width:100%;margin-bottom:8px;${D.dayCheck?"background:var(--ok)":""}">${D.dayCheck?"✓ Προπόνηση ολοκληρώθηκε (πάτα για αναίρεση)":"✓ Ολοκλήρωσα την προπόνηση"}</button>`:`<div class="sub" style="margin-bottom:8px">${D.wo==="rest"?"Ημέρα ξεκούρασης · δεν μετράει ως προπόνηση.":"Διάλεξε προπόνηση για να βάλεις τικ."}</div>`}
+  <div class="summary-bar">
+    <div><b>Κατάσταση ημέρας</b><div class="sub">${statusText}</div></div>
+    ${mealBtn}
+  </div>
+
+  <details class="card sec" data-s="meals" ${secOn("meals")}><summary>🍽️ Γεύματα · ${mCount}/5</summary>
+    <div class="row"><div class="sub">Γεύματα (σταθερά 5 γεύματα · ≈${Math.round((Number(S.targetKcal)||1595)/5)} kcal το καθένα)</div><b class="sub">${mCount} / 5 γεύματα</b></div>
+    ${MEALS.map((m,i)=>`<label class="ck"><input type="checkbox" data-m="${i}"${D.meals[i]?" checked":""}>${m}</label>`).join("")}
+  </details>
+
+  <details class="card sec" data-s="body" ${secOn("body")}><summary>⚖️ Βάρος · βήματα · σημειώσεις</summary>
+    <div class="row" style="margin:6px 0">
+      <span class="sub">Βάρος (kg)</span>
+      <span class="sub">Εβδομαδιαίος μ.ό.: <b>${weeklyAvgWeight()}</b></span>
+    </div>
+    <input type="number" id="kg" inputmode="decimal" step="0.1" value="${esc(D.kg)}" placeholder="π.χ. 82.4">
+    <div class="row" style="margin:10px 0 6px">
+      <span class="sub">Βήματα και μέσοι παλμοί</span>
+      <button type="button" class="btn-s" id="paste-health-btn" style="padding:3px 8px;font-size:11.5px">📋 Επικόλληση από Υγεία / Συντόμευση</button>
+    </div>
+    <div class="lift" style="margin:0"><input type="number" id="steps" inputmode="numeric" value="${esc(D.steps||'')}" placeholder="βήματα" style="width:48%"><input type="number" id="hr" inputmode="numeric" value="${esc(D.hr||'')}" placeholder="παλμοί/λεπτό" style="width:48%"></div>
+    <div class="sub" style="margin:10px 0 6px">Σημειώσεις</div>
+    <textarea id="note" placeholder="Πώς πήγε η μέρα;">${esc(D.note)}</textarea>
+  </details>
+
+  <details class="card sec" data-s="prog" ${secOn("prog",false)}><summary>📈 Πρόοδος &amp; ρεκόρ</summary>${weightChartSVG()}<div style="margin-top:10px"><b class="sub">Προσωπικά ρεκόρ</b>${prListHTML()}</div></details>
+
+  <details>
+    <summary>Συγχρονισμός, Εφαρμογή στο κινητό, Backup & Δεδομένα</summary>
+    <div id="sync-box" style="padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--ln);font-size:14px"></div>
+    <div style="padding-bottom:14px;font-size:14px">
+      <p class="sub" style="margin-top:0"><b>Εγκατάσταση ως εφαρμογή στο κινητό (χωρίς μπάρα browser):</b></p>
+      <ul style="padding-left:18px;margin:0 0 12px" class="sub">
+        <li><b>iPhone / Safari:</b> Άνοιξε τη σελίδα, πάτησε το κουμπί Κοινοποίησης (↑) και επίλεξε <i>«Προσθήκη στην Οθόνη Αφετηρίας»</i>.</li>
+        <li><b>Android / Chrome:</b> Πάτησε το μενού (⋮) και επίλεξε <i>«Εγκατάσταση εφαρμογής»</i> ή <i>«Προσθήκη στην αρχική οθόνη»</i>.</li>
+      </ul>
+      <p class="sub" style="margin:0 0 4px"><b>Βήματα &amp; παλμοί αυτόματα (iPhone):</b></p>
+      <ol class="sub" style="padding-left:18px;margin:0 0 12px">
+        <li>Στις <i>Συντομεύσεις</i> φτιάξε νέα συντόμευση.</li>
+        <li>Πρόσθεσε δύο ενέργειες «Find Health Samples»: Βήματα (σήμερα, με Άθροισμα) και Καρδιακός ρυθμός (τελευταίο).</li>
+        <li>Πρόσθεσε «Κείμενο»: <code>steps=[Βήματα] hr=[Παλμοί]</code> και μετά «Αντιγραφή στο πρόχειρο».</li>
+        <li>Στο Justice πάτα «📥 Από Υγεία». Μπορείς να βάλεις τη συντόμευση σε Αυτοματισμό (π.χ. κάθε βράδυ).</li>
+      </ol>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <button class="btn" id="exp-btn">⬇ Εξαγωγή Backup</button>
+        <button class="btn-s" id="imp-btn">⬆ Εισαγωγή Backup</button>
+        <input type="file" id="imp-file" accept=".json,application/json" class="hide">
+      </div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">
+        <button class="btn-s" id="rst-btn" style="color:var(--err);border-color:var(--err)">Διαγραφή όλων των δεδομένων</button>
+      </div>
+    </div>
+  </details>`;
+
+  if(window.__syncUI)window.__syncUI();
+  $("#pm").onclick=()=>{vm--;if(vm<0){vm=11;vy--}renderCal()};
+  $("#nm").onclick=()=>{vm++;if(vm>11){vm=0;vy++}renderCal()};
+  if($("#go-today"))$("#go-today").onclick=()=>{vy=now.getFullYear();vm=now.getMonth();sel=tk;renderCal()};
+  if($("#all-meals"))$("#all-meals").onclick=()=>{D.meals=[1,1,1,1,1];save();renderCal();toast("Σημειώθηκαν και τα 5 γεύματα!")};
+  if($("#clear-meals"))$("#clear-meals").onclick=()=>{D.meals=[0,0,0,0,0];save();renderCal();toast("Αφαιρέθηκαν όλα τα γεύματα.")};
+  const toggleDayGreen=dk=>{
+    const targetDay=dayData(dk);if(!targetDay.wo||targetDay.wo==="rest"){toast("Το τικ μπαίνει μόνο σε ημέρα προπόνησης.");return}
+    targetDay.dayCheck=!targetDay.dayCheck;
+    sel=dk;
+    save();
+    renderCal();
+    toast(targetDay.dayCheck?"✓ Η μέρα ολοκληρώθηκε!":"Αφαιρέθηκε το τικ ημέρας.");
+  };
+  document.querySelectorAll(".d[data-k]").forEach(b=>{
+    const dk=b.dataset.k;
+    b.onclick=()=>{if(sel!==dk){sel=dk;renderCal()}};
+    b.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();sel=dk;renderCal()}};
+  });
+  if($("#day-done"))$("#day-done").onclick=()=>toggleDayGreen(sel);
+  v.querySelectorAll("details.sec").forEach(d=>d.ontoggle=()=>{secOpen[d.dataset.s]=d.open});
+  $("#wsel").onchange=e=>{D.wo=e.target.value;D.done=[];if(!D.wo||D.wo==="rest")D.dayCheck=false;save();renderCal()};
+  if($("#jump-wo-btn"))$("#jump-wo-btn").onclick=()=>{
+    woFilter=+D.wo||1;
+    renderWo();
+    document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v==="wo"));
+    ["cal","wo","diet","shop"].forEach(v2=>$("#v-"+v2).classList.toggle("hide",v2!=="wo"));
+    window.scrollTo(0,0);
+  };
+  document.querySelectorAll("[data-m]").forEach(c=>c.onchange=()=>{D.meals[+c.dataset.m]=c.checked?1:0;save();renderCal()});
+  document.querySelectorAll("[data-ex]").forEach(c=>c.onchange=()=>{const i=+c.dataset.ex;D.done=D.done.filter(x=>x!==i);if(c.checked)D.done.push(i);save()});
+  $("#kg").oninput=e=>{D.kg=e.target.value;save()};$("#kg").onchange=()=>soft(renderCal);
+  $("#note").oninput=e=>{D.note=e.target.value;save()};
+  $("#steps").oninput=e=>{D.steps=e.target.value;save()};$("#steps").onchange=()=>soft(renderCal);
+  $("#hr").oninput=e=>{D.hr=e.target.value;save()};$("#hr").onchange=()=>soft(renderCal);
+  if($("#paste-health-btn")){
+    $("#paste-health-btn").onclick=()=>pasteHealth(sel,renderCal);
+  }
+
+  $("#exp-btn").onclick=async()=>{
+    pruneDays(null);
+    const name=`justice-backup-${tk}.json`;
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+    try{const f=new File([blob],name,{type:"application/json"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Justice backup"});toast("Το backup είναι έτοιμο!");return}
+    }catch(err){if(err&&err.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    toast("Το backup κατέβηκε!");
+  };
+  $("#imp-btn").onclick=()=>$("#imp-file").click();
+  $("#imp-file").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const parsed=JSON.parse(ev.target.result);
+        if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&(parsed.days===undefined||(typeof parsed.days==="object"&&parsed.days!==null))){
+          S=Object.assign({days:{},have:{},bought:{},prices:{},lifts:{},clips:{},customMeals:{},targetKcal:1595,saladGrams:100},parsed);normS();
+          save();renderCal();renderWo();renderDiet();renderShop();
+          toast("Τα δεδομένα επαναφέρθηκαν!");
+        }else{toast("Μη έγκυρο αρχείο backup.")}
+      }catch(err){toast("Σφάλμα ανάγνωσης αρχείου.")}
+    };
+    r.readAsText(f);
+  };
+  $("#rst-btn").onclick=()=>{
+    if(confirm("Σίγουρα θέλεις να διαγράψεις ΟΛΕΣ τις καταγραφές (ημερολόγιο, κιλά, τιμές, custom γεύματα);")){
+      localStorage.removeItem("justice-v1");
+      S={days:{},have:{},bought:{},prices:{},lifts:{},clips:{},customMeals:{},targetKcal:1595,saladGrams:100};save();
+      renderCal();renderWo();renderDiet();renderShop();
+      toast("Όλα τα δεδομένα διαγράφηκαν.");
+    }
+  };
+}
+
+const fmtD=k=>{const p=k.split('-');return p[2]+'/'+p[1]};
+const todayKey=()=>{const n=new Date();return key(n.getFullYear(),n.getMonth(),n.getDate())};
+const fmtLong=k=>new Date(k+'T12:00:00').toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long'});
+const tkey=()=>sel;
+
+function liftUI(e){
+  const h=(S.lifts&&S.lifts[e])||[];const t=tkey();
+  const cur=h.find(x=>x.d===t)||{a:'',b:'',ra:'15-20',rb:'8-15'};
+  const prev=[...h].reverse().find(x=>x.d!==t&&(x.a||x.b||x.ra||x.rb));
+  const hint=prev?`Προηγ.: ${prev.ra||'15-20'} reps @ ${prev.a||'–'} kg | ${prev.rb||'8-15'} reps @ ${prev.b||'–'} kg (${fmtD(prev.d)})`:'Στόχος: 15–20 reps στο 1ο σετ, 8–15 reps στο 2ο σετ';
+  const copyBtn=prev?`<button type="button" class="btn-s" data-copy-lift="${esc(e)}" data-pa="${esc(prev.a||'')}" data-pb="${esc(prev.b||'')}" data-pra="${esc(prev.ra||'15-20')}" data-prb="${esc(prev.rb||'8-15')}">↺ Ίδια κιλά & reps</button>`:'';
+
+  const pr0=exPR(e,t),cm=Math.max(parseFloat(cur.a)||0,parseFloat(cur.b)||0);const prHTML=(pr0||cm)?` <span class="pill ok" style="font-size:11px;padding:1px 8px">🏆 ${(cm>pr0&&pr0>0)?"Νέο ρεκόρ ":"Ρεκόρ "}${Math.max(pr0,cm)} kg</span>`:"";
+  const safeId=btoa(unescape(encodeURIComponent(e))).replace(/[^a-zA-Z0-9]/g,'');
+
+  return `
+  <div class="set-row">
+    <span class="set-lbl">1ο σετ</span>
+    <input type="text" inputmode="numeric" class="set-in" data-lr="${esc(e)}" data-s="1" value="${esc(cur.ra||'15-20')}" placeholder="reps" aria-label="Reps 1ο σετ">
+    <span class="set-unit">reps</span>
+    <input type="number" inputmode="decimal" step="0.5" class="set-in" data-l="${esc(e)}" data-s="1" value="${esc(cur.a)}" placeholder="kg" aria-label="kg 1ο σετ">
+    <span class="set-unit">kg</span>
+  </div>
+  <div class="set-row">
+    <span class="set-lbl">2ο σετ</span>
+    <input type="text" inputmode="numeric" class="set-in" data-lr="${esc(e)}" data-s="2" value="${esc(cur.rb||'8-15')}" placeholder="reps" aria-label="Reps 2ο σετ">
+    <span class="set-unit">reps</span>
+    <input type="number" inputmode="decimal" step="0.5" class="set-in" data-l="${esc(e)}" data-s="2" value="${esc(cur.b)}" placeholder="kg" aria-label="kg 2ο σετ">
+    <span class="set-unit">kg</span>
+  </div>
+  ${copyBtn?`<div style="margin-top:6px">${copyBtn}</div>`:''}
+  <div style="margin-top:4px"><small class="sub">${hint}</small>${prHTML}</div>
+  <div class="ex-rest-bar">
+    <span class="sub">Διάλειμμα ${Number(S.restSec)||90}″ · ξεκινά μόλις γράψεις τα κιλά</span>
+    <button type="button" class="btn-s" data-rest-go>⏱ Έναρξη</button>
+  </div>`;
+}
+
+function renderWo(){
+  const v=$("#v-wo");if(!v)return;
+  if(woFilter===0)woFilter=1;
+  const daysToShow=[woFilter];
+  v.innerHTML=`<h1>Πρόγραμμα προπόνησης</h1><p class="sub" style="margin:-6px 0 10px">Καταγραφή για: <b>${fmtLong(sel)}</b></p>
+  <div class="stats"><div><b>3</b><span>προπονήσεις</span></div><div><b>2</b><span>σετ / άσκηση</span></div><div><b>15–20 / 8–15</b><span>reps 1ο / 2ο σετ</span></div></div>
+
+  <div class="chip-row" style="align-items:center;margin-bottom:8px"><span class="sub">Διάλειμμα:</span>${[60,90,120,180].map(x=>`<button type="button" class="chip${(Number(S.restSec)||90)===x?" on":""}" data-rest-len="${x}">${x}″</button>`).join("")}</div>
+  <div class="clock-box">
+    <div class="clock-face-wrap">
+      <svg class="clock-svg" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="3">
+        <circle cx="34" cy="34" r="29"/>
+        <line x1="34" y1="34" x2="34" y2="16" stroke-linecap="round"/>
+        <line x1="34" y1="34" x2="47" y2="34" stroke-linecap="round"/>
+        <circle cx="34" cy="34" r="2.8" fill="currentColor"/>
+      </svg>
+      <div style="flex:1">
+        <div class="sub">Χρόνος προπόνησης</div>
+        <div class="clock-disp" id="wo-clock-disp">${formatClock(woSec)}</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px;justify-content:flex-start;flex-wrap:wrap;gap:8px">
+      <button type="button" class="btn" id="wo-clock-toggle">${woRunning?"⏸ Παύση":"▶ Έναρξη"}</button>
+      <button type="button" class="btn-s" id="wo-clock-reset">↺ Μηδενισμός</button>
+      <button type="button" class="btn-s" id="wo-clock-save">💾 Αποθήκευση στην ημέρα</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Βασικές οδηγίες προπόνησης</summary>
+    <ul>
+      <li><b>Διάρκεια:</b> μέχρι 40–45 λεπτά το πολύ.</li>
+      <li><b>Ένταση:</b> πάμε μέχρι μυϊκή αποτυχία σε κάθε σετ.</li>
+      <li><b>Διάλειμμα:</b> ξεκίνα το επόμενο σετ όταν νιώθεις ότι έχεις ανακτήσει την αναπνοή και τη δύναμή σου, ώστε να αποδώσεις ξανά.</li>
+      <li><b>Εκτέλεση:</b> αργά και σταθερά, με έλεγχο σε όλο το εύρος κίνησης. Δεν θυσιάζουμε την τεχνική για περισσότερα κιλά ή επαναλήψεις.</li>
+      <li><b>Ενυδάτωση:</b> να είσαι ενυδατωμένος πριν ξεκινήσεις και να έχεις νερό μαζί σου.</li>
+    </ul>
+  </details>
+
+  <div class="chip-row" style="margin-top:12px">
+    <button class="chip${woFilter===1?' on':''}" data-wf="1">1η · Στήθος/Ώμοι</button>
+    <button class="chip${woFilter===2?' on':''}" data-wf="2">2η · Πλάτη/Χέρια</button>
+    <button class="chip${woFilter===3?' on':''}" data-wf="3">3η · Πόδια</button>
+  </div>`+
+  daysToShow.map(i=>{const w=WO[i];return `<h2>${w.t}</h2>`+(w.warm?`<div class="card warm"><b>Ζέσταμα · 10–15 λεπτά</b><div style="font-size:14px;margin-top:4px">${w.warm.replace("Ζέσταμα 10–15 λεπτά: ","")}</div></div>`:"")+
+   w.g.map(([n,l])=>`<div class="card"><b>${n}</b>${l.map(e=>`<div class="ex"><span class="pill" style="background:var(--mu);align-self:flex-start">2×</span><div style="flex:1"><div class="ex-head"><b>${esc(e)}</b></div>${liftUI(e)}</div></div>`).join("")}</div>`).join("")}).join("");
+
+  v.insertAdjacentHTML("beforeend",finishHTML());$("#wo-finish").onclick=finishWorkout;
+  $("#wo-clock-toggle").onclick=toggleWoClock;
+  $("#wo-clock-reset").onclick=resetWoClock;
+  $("#wo-clock-save").onclick=()=>{
+    if(woSec<=0){toast("Ξεκίνα πρώτα το χρονόμετρο προπόνησης.");return}
+    const mins=Math.max(1,Math.round(woSec/60));
+    const D=dayData(sel);
+    if(!D.wo)D.wo=String(woFilter||1);
+    D.woDur=`${mins} λεπτά`;
+    save();renderCal();
+    toast(`Καταγράφηκε διάρκεια ${mins} λεπτά στο Ημερολόγιο!`);
+  };
+}
+
+function mealIllustrationSVG(name,info){
+  const r=info.r||{};
+  const cat=info.cat||'';
+  let mainFill='#e8590c',sideFill='#2f9e5b',carbFill='#eab308',accent='#f97316';
+  let label='Πιάτο';
+  if(r.yog||r.whey){
+    mainFill='#f59e0b';sideFill='#d97706';carbFill='#fde68a';label='Bowl / Shake';
+    return `<svg viewBox="0 0 84 64" width="84" height="64" style="flex:none;border-radius:10px;border:1px solid var(--ln);background:var(--bg)" aria-hidden="true">
+      <rect x="6" y="6" width="72" height="52" rx="8" fill="none"/>
+      <path d="M18 30h48a20 20 0 0 1-48 0z" fill="#fff" stroke="#1d2025" stroke-width="2"/>
+      <ellipse cx="42" cy="30" rx="22" ry="6" fill="${carbFill}" stroke="#1d2025" stroke-width="1.6"/>
+      <circle cx="35" cy="29" r="3" fill="${mainFill}"/>
+      <circle cx="44" cy="31" r="2.5" fill="${sideFill}"/>
+      <circle cx="50" cy="28" r="2.8" fill="${mainFill}"/>
+    </svg>`;
+  }
+  if(r.egg||r.cakes){
+    mainFill='#facc15';sideFill='#2f9e5b';carbFill='#d97706';
+    return `<svg viewBox="0 0 84 64" width="84" height="64" style="flex:none;border-radius:10px;border:1px solid var(--ln);background:var(--bg)" aria-hidden="true">
+      <circle cx="42" cy="32" r="24" fill="#fff" stroke="#1d2025" stroke-width="2"/>
+      <ellipse cx="37" cy="33" rx="12" ry="9" fill="${mainFill}" stroke="#1d2025" stroke-width="1.6"/>
+      <circle cx="36" cy="32" r="4" fill="#ea580c"/>
+      <circle cx="52" cy="26" r="5" fill="${carbFill}" stroke="#1d2025" stroke-width="1.4"/>
+      <circle cx="51" cy="39" r="4.5" fill="${sideFill}" stroke="#1d2025" stroke-width="1.4"/>
+    </svg>`;
+  }
+  if(r.fish||r.tuna||r.shrimp){mainFill='#38bdf8';}
+  else if(r.beef||r.pork){mainFill='#b91c1c';}
+  if(r.potato||r.sweetp){carbFill='#f59e0b';}
+  else if(r.lentils||r.legumes){carbFill='#92400e';}
+  else if(r.rice||r.pasta){carbFill='#fef08a';}
+  return `<svg viewBox="0 0 84 64" width="84" height="64" style="flex:none;border-radius:10px;border:1px solid var(--ln);background:var(--bg)" aria-hidden="true">
+    <circle cx="42" cy="32" r="24" fill="#fff" stroke="#1d2025" stroke-width="2"/>
+    <circle cx="42" cy="32" r="19" fill="none" stroke="#dedad3" stroke-width="1"/>
+    <rect x="26" y="22" width="16" height="11" rx="5" fill="${mainFill}" stroke="#1d2025" stroke-width="1.5"/>
+    <circle cx="49" cy="27" r="7" fill="${carbFill}" stroke="#1d2025" stroke-width="1.5"/>
+    <path d="M29 41c4-4 10-4 14 0s10 4 13 0" fill="none" stroke="${sideFill}" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function mealCardHTML(name,info){
+  const cost=mealCost(name);
+  const isCustom=!!(S.customMeals&&name in S.customMeals);
+  return `<div class="card">
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      ${mealThumbHTML(name,info)}
+      <div style="flex:1;min-width:0">
+        <div class="cb">
+          <b>${esc(name)} ${isCustom?'<span class="pill mu" style="margin-left:4px">Custom</span>':''}</b>
+          ${cost?`<span class="pill ok">${cost}</span>`:''}
+        </div>
+        <p>${esc(info.desc)}</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap;gap:10px">
+      <button type="button" class="btn-s" data-add-plan="${esc(name)}" style="padding:4px 9px;font-size:12px">+ Στο πλάνο εβδομάδας</button>
+      ${(S.photos&&S.photos[name])?`<button type="button" class="btn-s" data-photo-del="${esc(name)}" style="padding:4px 9px;font-size:12px">Αφαίρεση φωτογραφίας</button>`:""}
+      ${isCustom?`<button type="button" class="btn-s" data-del-custom="${esc(name)}" style="padding:4px 9px;font-size:12px;color:var(--err)">Διαγραφή</button>`:''}
+    </div>
+  </div>`;
+}
+
+function customCreatorHTML(){
+  const pOpts=CUSTOM_P.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join("");
+  const cOpts=CUSTOM_C.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join("");
+  const fOpts=CUSTOM_F.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join("");
+  const vOpts=CUSTOM_V.map((x,i)=>`<option value="${i}">${esc(x.label)}</option>`).join("");
+  return `<details>
+    <summary>➕ Φτιάξε δικό σου συνδυασμό γεύματος (Custom)</summary>
+    <div style="padding-bottom:14px">
+      <p class="sub" style="margin-top:0">Επίλεξε υλικά από το πρόγραμμα (με σαφή ένδειξη ωμό / ψημένο) και αποθήκευσέ το για να μπαίνει στα γεύματα και στα ψώνια.</p>
+      <div class="sub" style="margin-bottom:4px">Όνομα γεύματος</div>
+      <input type="text" id="cm-name" placeholder="π.χ. Κοτόπουλο με βρώμη & μπρόκολο" style="margin-bottom:8px">
+      <div class="sub" style="margin-bottom:4px">Κατηγορία</div>
+      <select id="cm-cat" style="margin-bottom:8px">
+        <option value="Πρωινό">Πρωινό</option>
+        <option value="Κύρια Γεύματα" selected>Κύρια Γεύματα</option>
+        <option value="Βραδινό">Βραδινό</option>
+      </select>
+      <div class="sub" style="margin-bottom:4px">Πρωτεΐνη (≈130 kcal)</div>
+      <select id="cm-p" style="margin-bottom:8px">${pOpts}</select>
+      <div class="sub" style="margin-bottom:4px">Υδατάνθρακας (≈108 kcal)</div>
+      <select id="cm-c" style="margin-bottom:8px">${cOpts}</select>
+      <div class="sub" style="margin-bottom:4px">Λιπαρό (≈45 kcal)</div>
+      <select id="cm-f" style="margin-bottom:8px">${fOpts}</select>
+      <div class="sub" style="margin-bottom:4px">Λαχανικά (≈35 kcal)</div>
+      <select id="cm-v" style="margin-bottom:10px">${vOpts}</select>
+      <button type="button" class="btn" id="cm-save">💾 Αποθήκευση γεύματος</button>
+    </div>
+  </details>`;
+}
+
+function buildDietTopStatsHTML(k){
+  const ratio=k/1595;
+  const perMealKcal=Math.round(k/5);
+  const protG=Math.round(143*ratio);
+  const carbG=Math.round(156*ratio);
+  const fatG=Math.round(42*ratio);
+  return `
+  <div class="stats">
+    <div><b>5</b><span>γεύματα (σταθερά)</span></div>
+    <div><b>≈${k.toLocaleString('el-GR')}</b><span>kcal ημέρας</span></div>
+    <div><b>≈${perMealKcal.toLocaleString('el-GR')}</b><span>kcal / γεύμα</span></div>
+  </div>
+  <div class="stats" style="margin-top:8px">
+    <div><b>≈${protG} g</b><span>πρωτεΐνη</span></div>
+    <div><b>≈${carbG} g</b><span>υδατάνθρακες</span></div>
+    <div><b>≈${fatG} g</b><span>λιπαρά</span></div>
+  </div>`;
+}
+
+function buildScaleGridHTML(k,saladG){
+  const ratio=k/1595;
+  const chickenMeal=Math.round(80*ratio);
+  const beefMeal=Math.round(70*ratio);
+  const fishMeal=Math.round(120*ratio);
+  const riceMeal=Math.round(30*ratio);
+  const potatoMeal=Math.round(135*ratio);
+  const oilMeal=(5*ratio).toFixed(1).replace('.',',');
+
+  const chickenDay=chickenMeal*5;
+  const riceDay=riceMeal*5;
+  const potatoDay=potatoMeal*5;
+  const saladDay=saladG*5;
+
+  return `
+    <div class="scale-item">
+      <b>${chickenMeal} g / γεύμα</b>
+      <span>Κοτόπουλο ψημένο (${chickenDay} g / 5 γεύμ.)</span>
+    </div>
+    <div class="scale-item">
+      <b>${riceMeal} g / γεύμα</b>
+      <span>Ρύζι / βρώμη / ζυμαρικά ωμά (${riceDay} g / 5 γεύμ.)</span>
+    </div>
+    <div class="scale-item">
+      <b>${potatoMeal} g / γεύμα</b>
+      <span>Πατάτα ωμή (${potatoDay} g / 5 γεύμ.)</span>
+    </div>
+    <div class="scale-item">
+      <b>${saladG} g / γεύμα</b>
+      <span>Σαλάτα / λαχανικά (${saladDay} g / 5 γεύμ.)</span>
+    </div>
+    <div class="scale-item">
+      <b>${beefMeal} g / ${fishMeal} g</b>
+      <span>Μοσχάρι / Λευκό ψάρι (ψημένα / γεύμα)</span>
+    </div>
+    <div class="scale-item">
+      <b>${oilMeal} g / γεύμα</b>
+      <span>Ελαιόλαδο (συντελεστής ×${ratio.toFixed(2).replace('.',',')})</span>
+    </div>`;
+}
+
+function kcalScalerHTML(){
+  const baseKcal=1595;
+  const k=Math.max(1200,Math.min(5000,Number(S.targetKcal)||baseKcal));
+  const perMealKcal=Math.round(k/5);
+  const saladG=[100,150,200].includes(Number(S.saladGrams))?Number(S.saladGrams):100;
+
+  return `<div class="kcal-box">
+    <div class="row">
+      <div>
+        <b>Αναλογία Θερμίδων (1.200 – 5.000 kcal)</b>
+        <div class="sub">5 σταθερά γεύματα · βάση 1.595 kcal</div>
+      </div>
+      <span class="pill" id="kcal-pill">${k.toLocaleString('el-GR')} kcal</span>
+    </div>
+
+    <input type="range" min="1200" max="5000" step="25" value="${k}" id="kcal-range" class="kcal-slider" aria-label="Ρυθμιστής ημερήσιων θερμίδων">
+
+    <div class="row" style="margin-top:6px;gap:8px">
+      <div style="flex:1">
+        <div class="sub" style="margin-bottom:3px">Θερμίδες ημέρας (kcal)</div>
+        <input type="number" min="1200" max="5000" step="10" value="${k}" id="kcal-num">
+      </div>
+      <div style="text-align:right">
+        <div class="sub" style="margin-bottom:3px">Ανά γεύμα (5 γεύματα)</div>
+        <b id="per-meal-kcal">≈${perMealKcal.toLocaleString('el-GR')} kcal</b>
+      </div>
+    </div>
+
+    <div class="scale-grid" id="kcal-scale-grid">
+      ${buildScaleGridHTML(k,saladG)}
+    </div>
+  </div>`;
+}
+
+function renderDiet(){
+  const v=$("#v-diet");if(!v)return;
+  const k=Math.max(1200,Math.min(5000,Number(S.targetKcal)||1595));
+  const saladG=[100,150,200].includes(Number(S.saladGrams))?Number(S.saladGrams):100;
+  const all=allMeals();
+  const cats=["Πρωινό","Κύρια Γεύματα","Βραδινό"];
+  const catSections=cats.map(cat=>{
+    const items=Object.entries(all).filter(([_,info])=>info.cat===cat);
+    return `<details open>
+      <summary>${cat} (${items.length} επιλογές)</summary>
+      <div style="padding-bottom:8px">
+        ${items.map(([n,info])=>mealCardHTML(n,info)).join("")}
+      </div>
+    </details>`;
+  }).join("");
+
+  v.innerHTML=`<h1>Πρόγραμμα διατροφής</h1>
+  <div id="diet-top-stats">${buildDietTopStatsHTML(k)}</div>
+
+  ${kcalScalerHTML()}
+
+  <details style="margin-top:12px">
+    <summary>Βασική λογική, μαγείρεμα & επιλογές</summary>
+    <div style="padding-bottom:12px;font-size:14px">
+      <b>Κάθε γεύμα:</b> 1 Πρωτεΐνη + 1 Υδατάνθρακας + 1 Λιπαρό + Λαχανικά (${saladG} g επιλογή) + προαιρετικό Topping/Dressing.
+      <p class="sub" style="margin:8px 0 0">Δεν είναι απαραίτητο κάθε γεύμα να έχει ακριβώς την ίδια κατανομή· στο τέλος της ημέρας μετράει το συνολικό άθροισμα. Μαγείρεμα χωρίς πρόσθετο ελαιόλαδο, βούτυρο ή άλλη πηγή λιπαρών πέρα από τη μετρημένη επιλογή του γεύματος.</p>
+      <p class="sub" style="margin:8px 0 0"><b>Ευέλικτη επιλογή (1–2 φορές / εβδομάδα):</b> Αντικατάσταση 1 γεύματος ή 2 γευμάτων με τρόφιμο διατροφικής ετικέτας, ιδανικά λίγο χαμηλότερα χωρίς να συμπληρώνεις τη διαφορά.</p>
+    </div>
+  </details>
+
+  ${DIET.map(([t,l],idx)=>{
+    const isVeg=idx===3;
+    const vegBox=isVeg?`<div style="margin:6px 0 10px;padding:10px;background:var(--bg);border:1px solid var(--ln);border-radius:10px"><div class="sub" style="margin-bottom:6px">Γραμμάρια σαλάτας / λαχανικών ανά γεύμα:</div><div class="chip-row" style="margin-bottom:0"><button type="button" class="chip${saladG===100?' on':''}" data-salad-g="100">100 g</button><button type="button" class="chip${saladG===150?' on':''}" data-salad-g="150">150 g</button><button type="button" class="chip${saladG===200?' on':''}" data-salad-g="200">200 g</button></div></div>`:"";
+    return `<details${isVeg?' open':''}><summary>${t}</summary>${vegBox}<ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
+  }).join("")}
+
+  <h2>Συνδυασμοί ανά κατηγορία (Πρωινό · Κύρια · Βραδινό)</h2>
+  ${customCreatorHTML()}
+  ${catSections}
+  <p class="sub">Οι ποσότητες είναι πρακτικές, περίπου ισοθερμιδικές αντικαταστάσεις. Αν η διατροφική ετικέτα διαφέρει σημαντικά, ακολουθείς την ετικέτα.</p>
+  <p class="sub">Η εφαρμογή δίνει γενικές πληροφορίες και δεν αντικαθιστά γιατρό ή διατροφολόγο. Αν έχεις πρόβλημα υγείας, είσαι έγκυος ή κάτω των 18, συμβουλεύσου ειδικό.</p>`;
+
+  const syncKcal=val=>{
+    const cl=Math.max(1200,Math.min(5000,Number(val)||1595));
+    const sg=[100,150,200].includes(Number(S.saladGrams))?Number(S.saladGrams):100;
+    S.targetKcal=cl;save();
+    const r=$("#kcal-range"),n=$("#kcal-num"),p=$("#kcal-pill"),pm=$("#per-meal-kcal"),g=$("#kcal-scale-grid"),ts=$("#diet-top-stats");
+    if(r)r.value=cl;
+    if(n)n.value=cl;
+    if(p)p.textContent=cl.toLocaleString('el-GR')+' kcal';
+    if(pm)pm.textContent='≈'+Math.round(cl/5).toLocaleString('el-GR')+' kcal';
+    if(ts)ts.innerHTML=buildDietTopStatsHTML(cl);
+    if(g)g.innerHTML=buildScaleGridHTML(cl,sg);
+  };
+  if($("#kcal-range"))$("#kcal-range").oninput=e=>syncKcal(e.target.value);
+  if($("#kcal-num"))$("#kcal-num").onchange=e=>syncKcal(e.target.value);
+
+  if($("#cm-save")){
+    $("#cm-save").onclick=()=>{
+      const rawName=($("#cm-name").value||"").trim();
+      const cat=$("#cm-cat").value;
+      const p=CUSTOM_P[+$("#cm-p").value];
+      const c=CUSTOM_C[+$("#cm-c").value];
+      const f=CUSTOM_F[+$("#cm-f").value];
+      const v2=CUSTOM_V[+$("#cm-v").value];
+      const name=rawName||`${p.label.split("(")[0].trim()} + ${c.label.split("(")[0].trim()}`;
+
+      const r={};
+      const parts=[];
+      if(p.ing){r[p.ing]=(r[p.ing]||0)+p.q;parts.push(p.label)}
+      if(p.extraEggw){r.eggw=(r.eggw||0)+p.extraEggw}
+      if(c.ing){r[c.ing]=(r[c.ing]||0)+c.q;parts.push(c.label)}
+      if(!p.noFat && f.ing){r[f.ing]=(r[f.ing]||0)+f.q;parts.push(f.label)}
+      if(v2.ing){r[v2.ing]=(r[v2.ing]||0)+v2.q;parts.push(v2.label)}
+
+      S.customMeals=S.customMeals||{};
+      S.customMeals[name]={cat,desc:parts.join(", ")+".",r};
+      save();
+      renderDiet();renderShop();
+      toast(`Αποθηκεύτηκε το γεύμα «${name}»!`);
+    };
+  }
+}
+
+const pc=n=>(S.plan&&n in S.plan)?S.plan[n]:(DP[n]||0);
+const fm=v=>v.toFixed(2).replace('.',',')+' €';
+function ingCost(id,q){const p=(S.prices||{})[id];if(p===undefined||p==='')return null;const f=parseFloat(p);if(isNaN(f))return null;const I=ING[id];return I[1]==='τεμ'?q*f:q*I[2]/1000*f}
+function mealCost(n){const info=allMeals()[n];if(!info||!info.r)return null;let t=0;for(const id in info.r){const c=ingCost(id,info.r[id]);if(c===null)return null;t+=c}return fm(t)}
+
+function openSwapModal(sourceMeal){
+  swapTargetMeal=sourceMeal;
+  const names=mealNames().filter(x=>x!==sourceMeal);
+  $("#modal").innerHTML=`<div class="modal-card">
+    <div class="row" style="margin-bottom:8px">
+      <b>Αντικατάσταση: ${esc(sourceMeal)} (${pc(sourceMeal)}×)</b>
+      <button type="button" class="btn-s" id="close-modal">✕</button>
+    </div>
+    <p class="sub" style="margin-top:0">Διάλεξε με ποιο γεύμα της λίστας θέλεις να αντικατασταθεί (${pc(sourceMeal)} μερίδες):</p>
+    ${names.map(target=>`<div class="ex">
+      <div style="flex:1"><b>${esc(target)}</b><div class="sub">${allMeals()[target].cat} · ${mealCost(target)||'λείπουν τιμές'}</div></div>
+      <button type="button" class="btn-s" data-swap-to="${esc(target)}">⇄ Επιλογή</button>
+    </div>`).join("")}
+  </div>`;
+  $("#modal").classList.remove("hide");
+  $("#close-modal").onclick=closeModal;
+}
+function closeModal(){
+  swapTargetMeal=null;
+  $("#modal").classList.add("hide");
+}
+
+function renderShop(){
+  const v=$("#v-shop");if(!v)return;
+  const mealsMap=allMeals();
+  const names=Object.keys(mealsMap);
+  const tot={};let cnt=0;
+  names.forEach(n=>{
+    const c=pc(n);cnt+=c;if(!c)return;
+    const r=mealsMap[n].r||{};
+    for(const id in r)tot[id]=(tot[id]||0)+c*r[id]*ING[id][2];
+  });
+
+  let sumAll=0,sumToBuy=0,miss=0;
+  const groups={};
+  const copyLines=[];
+
+  Object.keys(tot).forEach(id=>{
+    const [nm,u,mult,cat]=ING[id];
+    const q=tot[id];
+    const qs=u==='τεμ'?q+' τεμ':(q>=1000?(q/1000).toFixed(2).replace('.',',')+' '+u:Math.round(q)+' g');
+    const p=(S.prices||{})[id];
+    const has=p!==undefined&&p!=='';
+    const isHave=!!(S.have&&S.have[id]);
+    const isBought=!!(S.bought&&S.bought[id]);
+
+    let line='';
+    if(has){
+      const v2=ingCost(id,tot[id]/mult);
+      sumAll+=v2;
+      if(!isHave)sumToBuy+=v2;
+      line=fm(v2);
+    }else if(!isHave){
+      miss++;
+    }
+
+    if(!isHave && !isBought){
+      copyLines.push(`• ${nm}: ${qs}${has?' ('+line+')':''}`);
+    }
+
+    if(shopHideHave && isHave) return;
+
+    groups[cat]=groups[cat]||[];
+    groups[cat].push(`
+    <div class="ex ${isHave||isBought?'have-row':''}">
+      <input type="checkbox" data-bg="${id}"${isBought?' checked':''} aria-label="αγοράστηκε" title="Μπήκε στο καλάθι">
+      <div style="flex:1">
+        <b>${esc(nm)}</b>
+        <div class="sub">${qs}</div>
+        <button type="button" class="btn-s" data-hv="${id}" style="margin-top:5px;padding:3px 8px;font-size:11.5px">${isHave?'✓ Το έχω ήδη (επαναφορά)':'Έχω ήδη σπίτι'}</button>
+      </div>
+      <div style="text-align:right">
+        <input class="pr" type="number" step="0.01" inputmode="decimal" data-pr="${id}" value="${has?esc(p):''}" placeholder="€/${u}">
+        <div class="sub">${line}</div>
+      </div>
+    </div>`);
+  });
+
+  const catOrder=['Κρέας & Ψάρι','Γαλακτοκομικά & Αυγά','Λαχανικά & Φρούτα','Συμπληρώματα & Ξηρά'];
+  const categoriesHTML=Object.keys(tot).length
+    ?catOrder.filter(c=>groups[c]&&groups[c].length).map(c=>`
+      <details open>
+        <summary>${c} (${groups[c].length})</summary>
+        <div style="padding-bottom:6px">${groups[c].join('')}</div>
+      </details>
+    `).join('')
+    :'<p class="sub">Διάλεξε γεύματα στο πλάνο για να δεις τη λίστα.</p>';
+
+  const plan=names.map((n,i)=>{
+    const c=pc(n);
+    return `<div class="ex">
+      <div style="flex:1">
+        <b>${esc(n)}</b>
+        <div class="sub">${mealsMap[n].cat} · ${mealCost(n)||'λείπουν τιμές'}</div>
+        <div class="row" style="margin-top:6px;justify-content:flex-start;flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn-s" data-set-7="${esc(n)}" style="padding:3px 8px;font-size:11.5px">×7 (ίδιο/μέρα)</button>
+          <button type="button" class="btn-s" data-fill-all="${esc(n)}" style="padding:3px 8px;font-size:11.5px">Όλη η εβδομάδα (35)</button>
+          ${c>0?`<button type="button" class="btn-s" data-open-swap="${esc(n)}" style="padding:3px 8px;font-size:11.5px">⇄ Αντικατάσταση</button>`:''}
+        </div>
+      </div>
+      <div class="stp">
+        <button data-ri="${i}" data-d="-1" aria-label="λιγότερο">−</button>
+        <b>${c}</b>
+        <button data-ri="${i}" data-d="1" aria-label="περισσότερο">+</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  v.innerHTML=`<h1>Ψώνια εβδομάδας</h1>
+  <p class="sub">Βάλε όσες μερίδες θες από κάθε γεύμα (ακόμα και τα ίδια όλη την εβδομάδα) για να δεις ακριβώς τι χρειάζεται να αγοράσεις.</p>
+
+  <details open>
+    <summary>1. Πλάνο εβδομάδας (${cnt} / 35 γεύματα)</summary>
+    <div style="padding-bottom:10px">
+      <div class="row" style="margin-bottom:8px;flex-wrap:wrap">
+        <span class="sub">Σύνολο: <b>${cnt} γεύματα</b></span>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn-s" id="routine-10m">⚡ Ρουτίνα 10' (5×7)</button>
+          <button type="button" class="btn-s" id="zero-plan">Μηδενισμός</button>
+          <button type="button" class="btn-s" id="reset-plan">Επαναφορά</button>
+        </div>
+      </div>
+      ${plan}
+    </div>
+  </details>
+
+  <div class="card">
+    <div class="row">
+      <b>2. Λίστα ψωνιών εβδομάδας</b>
+      <span class="pill">${miss?'λείπουν '+miss+' τιμές':'για αγορά: '+fm(sumToBuy)}</span>
+    </div>
+    ${sumAll>0&&sumAll!==sumToBuy?`<div class="sub" style="margin-top:4px">Συνολική αξία μεριδών: ${fm(sumAll)}</div>`:''}
+    <div class="row" style="margin-top:10px;padding-bottom:8px;border-bottom:1px solid var(--ln);flex-wrap:wrap;gap:6px">
+      <button type="button" class="btn-s" id="tog-have">${shopHideHave?'Εμφάνιση όσων έχω σπίτι':'Απόκρυψη όσων έχω σπίτι'}</button>
+      <button type="button" class="btn-s" id="copy-shop">📤 Κοινοποίηση λίστας</button>
+      <button type="button" class="btn-s" id="clear-bought">Καθαρισμός καλαθιού</button>
+    </div>
+    <p class="sub" style="margin:8px 0 10px">Σε κάθε υλικό φαίνεται η ποσότητα για τα ψώνια (με ωμό βάρος ×1,3 όπου το πρόγραμμα δίνει ψημένο κρέας/ψάρι).</p>
+    ${categoriesHTML}
+  </div>`;
+
+  if($("#routine-10m"))$("#routine-10m").onclick=()=>{
+    const z={};mealNames().forEach(k=>z[k]=0);
+    const defaults=[
+      'Γιαούρτι με βρώμη και ξηρούς καρπούς',
+      'Κοτόπουλο με ρύζι και μπρόκολο',
+      'Κοτόπουλο λεμονάτο με πατάτες φούρνου',
+      'Κοτόπουλο με φακές και σπανάκι',
+      'Λευκό ψάρι με ρύζι και λάχανο'
+    ];
+    defaults.forEach(m=>{if(m in z)z[m]=7});
+    S.plan=z;save();renderShop();toast("Εφαρμόστηκε εβδομαδιαία ρουτίνα (5 γεύματα × 7 μέρες = 35)!");
+  };
+  if($("#zero-plan"))$("#zero-plan").onclick=()=>{
+    const z={};mealNames().forEach(k=>z[k]=0);
+    S.plan=z;save();renderShop();toast("Μηδενίστηκαν οι μερίδες εβδομάδας.");
+  };
+  if($("#reset-plan"))$("#reset-plan").onclick=()=>{S.plan={};save();renderShop();toast("Επαναφέρθηκε το προεπιλεγμένο πλάνο.")};
+  if($("#tog-have"))$("#tog-have").onclick=()=>{shopHideHave=!shopHideHave;renderShop()};
+  if($("#clear-bought"))$("#clear-bought").onclick=()=>{S.bought={};save();renderShop();toast("Το καλάθι καθαρίστηκε.")};
+  if($("#copy-shop"))$("#copy-shop").onclick=()=>{
+    const bodyText=copyLines.length?copyLines.join("\n"):"Δεν εκκρεμούν υλικά για αγορά.";
+    const txt="Λίστα Ψωνιών ("+cnt+" γεύματα):\n"+bodyText;
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>toast("Αντιγράφηκε η λίστα ψωνιών!"));
+    }else{toast("Δεν υποστηρίζεται αντιγραφή εδώ.")}
+  };
+}
+
+function closeAllDetails(){document.querySelectorAll("details[open]").forEach(d=>d.removeAttribute("open"))}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)closeAllDetails()});
+window.addEventListener("pagehide",closeAllDetails);window.addEventListener("pageshow",closeAllDetails);
+function sugWo(k){const ks=Object.keys(S.days).filter(x=>x<k&&/^[123]$/.test(S.days[x].wo)).sort();return ks.length?(+S.days[ks[ks.length-1]].wo%3)+1:1}
+function prevDayKey(k){const [y,m,d]=k.split("-").map(Number);const x=new Date(y,m-1,d-1);return key(x.getFullYear(),x.getMonth(),x.getDate())}
+function sameMuscleWarn(k,D){const p=S.days[prevDayKey(k)];return(p&&/^[123]$/.test(D.wo)&&p.wo===D.wo)?'<p class="sub" style="color:var(--warn)">⚠️ Χθες έκανες την ίδια προπόνηση. Καλύτερα άλλη μυϊκή ομάδα ή ξεκούραση.</p>':''}
+function finishHTML(){const D=dayData(sel),done=isDayCompleted(sel);return `<div class="card" style="margin-top:14px;text-align:center"><button type="button" class="btn big" id="wo-finish" style="width:100%;${done?"background:var(--ok)":""}">${done?"✓ Η προπόνηση ολοκληρώθηκε":"🏁 Τέλος προπόνησης"}</button>${D.woDur?`<div class="sub" style="margin-top:8px">⏱ Χρόνος προπόνησης: ${esc(D.woDur)}</div>`:""}</div>`}
+function finishWorkout(){
+  const D=dayData(sel);
+  if(isDayCompleted(sel)){toast("Η προπόνηση έχει ήδη ολοκληρωθεί. Για αναίρεση πάτα το τικ στο Σήμερα ή στο Ημερολόγιο.");return}
+  if(!D.wo||D.wo==="rest")D.wo=String(woFilter||1);
+  let mins=0;
+  if(woSec>0){mins=Math.max(1,Math.round(woSec/60));D.woDur=`${mins} λεπτά`;clearInterval(woInterval);woRunning=false;woSec=0}
+  D.dayCheck=true;
+  const ex=WO[D.wo].g.flatMap(x=>x[1]);
+  const logged=ex.filter(e=>{const c=((S.lifts||{})[e]||[]).find(x=>x.d===sel);return c&&(c.a||c.b)}).length;
+  save();clearInterval(restTick);restBar.classList.add("hide");
+  renderWo();renderCal();
+  toast(`✓ Τέλος! ${mins?mins+" λεπτά · ":""}${logged}/${ex.length} ασκήσεις με κιλά`);
+}
+function go(v){closeAllDetails();document.body.dataset.view=v
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  ["today","cal","wo","diet","shop"].forEach(v2=>$("#v-"+v2).classList.toggle("hide",v2!==v));
+  if(v==="today")renderToday();
+  if(v==="cal")renderCal();
+  if(v==="wo"){const D=S.days[sel];if(D&&WO[D.wo])woFilter=+D.wo;else if(!D||!D.wo)woFilter=sugWo(sel);renderWo()}
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.body.dataset.view="today";
+
+document.addEventListener('change',ev=>{
+  const el=ev.target,d=el.dataset||{};
+  if(d.l){
+    S.lifts=S.lifts||{};const h=S.lifts[d.l]=S.lifts[d.l]||[];const t=tkey();
+    let c=h.find(x=>x.d===t);if(!c){c={d:t,a:'',b:'',ra:'15-20',rb:'8-15'};h.push(c)}
+    c[d.s==='1'?'a':'b']=el.value;save();if(el.value)restStart();
+  }
+  if(d.lr){
+    S.lifts=S.lifts||{};const h=S.lifts[d.lr]=S.lifts[d.lr]||[];const t=tkey();
+    let c=h.find(x=>x.d===t);if(!c){c={d:t,a:'',b:'',ra:'15-20',rb:'8-15'};h.push(c)}
+    c[d.s==='1'?'ra':'rb']=el.value;save();
+  }
+  if(d.pr){S.prices=S.prices||{};S.prices[d.pr]=el.value;save();soft(()=>{renderShop();renderDiet()})}
+  if(d.bg){S.bought=S.bought||{};S.bought[d.bg]=el.checked?1:0;save();renderShop()}
+});
+
+document.addEventListener('click',ev=>{
+  const ert=ev.target.closest&&ev.target.closest('[data-ex-rest-tog]');
+  if(ert){toggleExRest(ert.dataset.exRestTog);return}
+
+  const errst=ev.target.closest&&ev.target.closest('[data-ex-rest-rst]');
+  if(errst){resetExRest(errst.dataset.exRestRst);return}
+
+  const sg=ev.target.closest&&ev.target.closest('[data-salad-g]');
+  if(sg){
+    const val=Number(sg.dataset.saladG);
+    if([100,150,200].includes(val)){
+      S.saladGrams=val;save();renderDiet();toast(`Σαλάτα / λαχανικά: ${val} g ανά γεύμα.`);
+    }
+    return;
+  }
+
+  const b=ev.target.closest&&ev.target.closest('[data-ri]');
+  if(b){
+    const n=mealNames()[+b.dataset.ri];
+    S.plan=S.plan||{};
+    mealNames().forEach(k=>{if(!(k in S.plan))S.plan[k]=DP[k]||0});
+    S.plan[n]=Math.max(0,(S.plan[n]||0)+(+b.dataset.d));
+    save();renderShop();return;
+  }
+  const s7=ev.target.closest&&ev.target.closest('[data-set-7]');
+  if(s7){
+    const n=s7.dataset.set7;
+    S.plan=S.plan||{};
+    mealNames().forEach(k=>{if(!(k in S.plan))S.plan[k]=DP[k]||0});
+    S.plan[n]=(S.plan[n]||0)+7;
+    save();renderShop();toast(`Προστέθηκαν 7 μερίδες «${n}»!`);return;
+  }
+  const fa=ev.target.closest&&ev.target.closest('[data-fill-all]');
+  if(fa){
+    const n=fa.dataset.fillAll;
+    const z={};mealNames().forEach(k=>z[k]=0);
+    z[n]=35;
+    S.plan=z;save();renderShop();toast(`Όλη η εβδομάδα (35 μερίδες): «${n}»`);return;
+  }
+  const os=ev.target.closest&&ev.target.closest('[data-open-swap]');
+  if(os){openSwapModal(os.dataset.openSwap);return}
+
+  const st=ev.target.closest&&ev.target.closest('[data-swap-to]');
+  if(st && swapTargetMeal){
+    const target=st.dataset.swapTo;
+    S.plan=S.plan||{};
+    mealNames().forEach(k=>{if(!(k in S.plan))S.plan[k]=DP[k]||0});
+    const moved=S.plan[swapTargetMeal]||0;
+    S.plan[swapTargetMeal]=0;
+    S.plan[target]=(S.plan[target]||0)+moved;
+    closeModal();save();renderShop();
+    toast(`Αντικαταστάθηκε με «${target}» (${moved} μερίδες).`);return;
+  }
+
+  const addP=ev.target.closest&&ev.target.closest('[data-add-plan]');
+  if(addP){
+    const n=addP.dataset.addPlan;
+    S.plan=S.plan||{};
+    mealNames().forEach(k=>{if(!(k in S.plan))S.plan[k]=DP[k]||0});
+    S.plan[n]=(S.plan[n]||0)+1;
+    save();renderShop();toast(`+1 «${n}» στο πλάνο εβδομάδας.`);return;
+  }
+
+  const delC=ev.target.closest&&ev.target.closest('[data-del-custom]');
+  if(delC){
+    const n=delC.dataset.delCustom;
+    if(S.customMeals&&n in S.customMeals){
+      delete S.customMeals[n];
+      if(S.plan&&n in S.plan)delete S.plan[n];
+      save();renderDiet();renderShop();toast(`Διαγράφηκε το custom γεύμα «${n}».`);
+    }
+    return;
+  }
+
+  const cp=ev.target.closest&&ev.target.closest('[data-copy-lift]');
+  if(cp){
+    const ex=cp.dataset.copyLift;
+    S.lifts=S.lifts||{};const h=S.lifts[ex]=S.lifts[ex]||[];const t=tkey();
+    let c=h.find(x=>x.d===t);if(!c){c={d:t,a:'',b:'',ra:'15-20',rb:'8-15'};h.push(c)}
+    c.a=cp.dataset.pa;c.b=cp.dataset.pb;c.ra=cp.dataset.pra||'15-20';c.rb=cp.dataset.prb||'8-15';
+    save();renderWo();
+    toast("Αντιγράφηκαν τα προηγούμενα reps & κιλά!");return;
+  }
+  const wf=ev.target.closest&&ev.target.closest('[data-wf]');
+  if(wf){woFilter=+wf.dataset.wf;renderWo();return}
+  const hv=ev.target.closest&&ev.target.closest('[data-hv]');
+  if(hv){
+    const id=hv.dataset.hv;S.have=S.have||{};S.have[id]=S.have[id]?0:1;save();renderShop();return;
+  }
+});
+
+function streakNow(){let n=0;const d=new Date();
+  for(let i=0;i<400;i++){const k=key(d.getFullYear(),d.getMonth(),d.getDate()),Dd=S.days[k];
+    if(isDayCompleted(k))n++;else if(!(Dd&&Dd.wo==="rest")&&i>0)break;
+    d.setDate(d.getDate()-1)}
+  return n}
+function renderToday(){
+  const v=$("#v-today");if(!v)return;
+  const tk2=todayKey(),D=dayData(tk2),kc=Number(S.targetKcal)||1595,per=Math.round(kc/5);
+  const mc=D.meals.filter(x=>x).length,sk=streakNow();
+  const woName=D.wo==="rest"?"Ξεκούραση":(WO[D.wo]?WO[D.wo].t:"");
+  v.innerHTML=`<h1>Σήμερα</h1><p class="sub" style="margin:-6px 0 12px">${fmtLong(tk2)}${sk?` · 🔥 ${sk} ${sk===1?'μέρα':'μέρες'} στη σειρά`:''}</p>
+  <div class="card"><b>🏋️ Προπόνηση</b>
+   ${woName?`<p style="margin:6px 0 10px">${esc(woName)}</p>${sameMuscleWarn(tk2,D)}`:`<p class="sub" style="margin:6px 0 10px">Τι κάνεις σήμερα; Προτεινόμενη: <b>${sugWo(tk2)}η μέρα</b> (επόμενη μυϊκή ομάδα)</p>`}
+   <div class="chip-row">${[1,2,3].map(i=>`<button class="chip big${D.wo==i?' on':''}" data-tw="${i}">${i}η μέρα</button>`).join("")}<button class="chip big${D.wo==="rest"?' on':''}" data-tw="rest">Ξεκούραση</button></div>
+   ${(D.wo&&D.wo!=="rest")?`<button class="btn big" id="td-go" style="width:100%">Ξεκίνα την προπόνηση →</button>`:""}
+  </div>
+  <div class="card"><div class="row"><b>🍽️ Γεύματα</b><span class="sub"><b>${mc}/5</b> · ${(mc*per).toLocaleString('el-GR')} από ${kc.toLocaleString('el-GR')} kcal</span></div>
+   <div class="meal-btns">${[0,1,2,3,4].map(i=>`<button class="mb${D.meals[i]?' on':''}" data-tm="${i}">${D.meals[i]?'✓':i+1}</button>`).join("")}</div>
+   <div class="sub" style="margin-top:8px">Πάτα τον αριθμό όταν φας το γεύμα.</div></div>
+  <div class="card"><b>⚖️ Βάρος σήμερα (kg)</b><div style="margin-top:8px"><input type="number" id="td-kg" inputmode="decimal" step="0.1" value="${esc(D.kg)}" placeholder="π.χ. 82.4" style="font-size:18px"></div></div>
+  <div class="card"><div class="row"><b>👟 Βήματα · ❤️ Παλμοί</b><button type="button" class="btn-s" id="td-health">📥 Από Υγεία</button></div><div class="sub" style="margin-top:6px">${D.steps?(+D.steps).toLocaleString("el-GR")+" βήματα":"– βήματα"} · ${D.hr?D.hr+" bpm":"– bpm"}</div></div>
+  ${(D.wo&&D.wo!=="rest")?`<button class="btn big" id="td-done" style="width:100%;${D.dayCheck?"background:var(--ok)":""}">${D.dayCheck?"✓ Προπόνηση ολοκληρώθηκε (πάτα για αναίρεση)":"✓ Ολοκλήρωσα την προπόνηση"}</button>`:`<div class="sub" style="text-align:center">${D.wo==="rest"?"Ημέρα ξεκούρασης 😴":"Διάλεξε προπόνηση για να βάλεις τικ."}</div>`}`;
+  v.querySelectorAll("[data-tw]").forEach(b=>b.onclick=()=>{const w=b.dataset.tw;if(D.wo!==w){D.wo=w;D.done=[]}else D.wo="";if(!D.wo||D.wo==="rest")D.dayCheck=false;save();renderToday()});
+  v.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{const i=+b.dataset.tm;D.meals[i]=D.meals[i]?0:1;save();renderToday()});
+  $("#td-kg").oninput=e=>{D.kg=e.target.value;save()};
+  if($("#td-done"))$("#td-done").onclick=()=>{D.dayCheck=!D.dayCheck;save();renderToday();toast(D.dayCheck?"✓ Η μέρα ολοκληρώθηκε!":"Αφαιρέθηκε το τικ ημέρας.")};
+  $("#td-health").onclick=()=>pasteHealth(tk2,renderToday);
+  if($("#td-go"))$("#td-go").onclick=()=>{const n=new Date();sel=tk2;vy=n.getFullYear();vm=n.getMonth();go("wo")};
+}
+
+function mealThumbHTML(name,info){
+  const p=S.photos&&S.photos[name];
+  const inner=p?`<img src="${p}" width="84" height="64" alt="" style="display:block;width:84px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--ln)">`:mealIllustrationSVG(name,info);
+  return `<button type="button" data-photo="${esc(name)}" aria-label="Φωτογραφία γεύματος" style="flex:none;position:relative;border:0;background:none;padding:0;width:84px;height:64px;cursor:pointer">${inner}<span style="position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;font-size:11px;line-height:1;padding:3px 4px">📷</span></button>`;
+}
+let photoFor=null;
+const pf=document.createElement("input");pf.type="file";pf.accept="image/*";pf.style.display="none";document.body.appendChild(pf);
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-photo]");if(b){photoFor=b.dataset.photo;pf.value="";pf.click();return}
+  const r=e.target.closest("[data-photo-del]");if(r){delete S.photos[r.dataset.photoDel];save();renderDiet();toast("Η φωτογραφία αφαιρέθηκε.")}
+});
+pf.onchange=()=>{
+  const f=pf.files&&pf.files[0];if(!f||!photoFor)return;const name=photoFor;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const W=168,H=128,c=document.createElement("canvas");c.width=W;c.height=H;
+    const x=c.getContext("2d"),k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;
+    x.drawImage(img,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);
+    S.photos=S.photos||{};S.photos[name]=c.toDataURL("image/jpeg",0.72);save();renderDiet();toast("Η φωτογραφία αποθηκεύτηκε!")};
+  img.onerror=()=>{URL.revokeObjectURL(u);toast("Δεν διαβάστηκε η εικόνα.")};
+  img.src=u;
+};
+
+
+const secOpen={};const secOn=(k,def=true)=>((k in secOpen)?secOpen[k]:def)?"open":"";
+function exPR(e,excl){let m=0;((S.lifts&&S.lifts[e])||[]).forEach(x=>{if(x.d===excl)return;[parseFloat(x.a),parseFloat(x.b)].forEach(n=>{if(n>m)m=n})});return m}
+function prListHTML(){
+  const rows=Object.entries(S.lifts||{}).map(([e,h])=>{let best=0,bd="";(h||[]).forEach(x=>[parseFloat(x.a),parseFloat(x.b)].forEach(n=>{if(n>best){best=n;bd=x.d}}));return {e,best,bd}}).filter(r=>r.best>0).sort((a,b)=>b.bd.localeCompare(a.bd)).slice(0,8);
+  if(!rows.length)return '<div class="sub">Γράψε κιλά στην Προπόνηση και θα εμφανιστούν εδώ τα ρεκόρ σου.</div>';
+  return rows.map(r=>`<div class="row" style="padding:5px 0;border-top:1px solid var(--ln)"><span style="font-size:13px">${esc(r.e)}</span><b style="font-size:13px">🏆 ${r.best} kg <span class="sub">${fmtD(r.bd)}</span></b></div>`).join("");
+}
+function weightChartSVG(){
+  const pts=Object.keys(S.days).sort().map(k=>({k,v:parseFloat(S.days[k].kg)})).filter(p=>p.v>0).slice(-30);
+  if(pts.length<2)return '<div class="sub">Χρειάζονται τουλάχιστον 2 μετρήσεις βάρους για γράφημα.</div>';
+  const W=320,H=110,pl=30,pr=8,pt=8,pb=18,mn=Math.min(...pts.map(p=>p.v)),mx=Math.max(...pts.map(p=>p.v)),rg=(mx-mn)||1;
+  const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/rg);
+  const path=pts.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)).join(" ");
+  const dl=pts[pts.length-1].v-pts[0].v;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><text x="2" y="${pt+8}" font-size="10" fill="var(--mu)">${mx}</text><text x="2" y="${H-pb}" font-size="10" fill="var(--mu)">${mn}</text><path d="${path}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="var(--ac)"/>`).join("")}<text x="${pl}" y="${H-3}" font-size="10" fill="var(--mu)">${fmtD(pts[0].k)}</text><text x="${W-pr}" y="${H-3}" font-size="10" text-anchor="end" fill="var(--mu)">${fmtD(pts[pts.length-1].k)}</text></svg><div class="sub">${pts.length} μετρήσεις · ${dl>0?"+":""}${dl.toFixed(1).replace(".",",")} kg στο διάστημα</div>`;
+}
+let restEnd=0,restTick=null,restFired=false;
+const restBar=document.createElement("div");restBar.id="rest-bar";restBar.className="hide";
+restBar.innerHTML='<span class="rb-t" id="rb-time">1:30</span><span class="rb-l">διάλειμμα</span><button type="button" data-rest="-15">−15″</button><button type="button" data-rest="+15">+15″</button><button type="button" data-rest="skip">Τέλος</button>';
+document.body.appendChild(restBar);
+function restLeft(){const l=Math.max(0,Math.ceil((restEnd-Date.now())/1000));document.getElementById("rb-time").textContent=formatClock(l);return l}
+function restLoop(){
+  const l=restLeft();
+  if(l<=0&&!restFired){restFired=true;clearInterval(restTick);restBar.classList.add("rb-done");
+    try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
+    try{playRingBell()}catch(e){}
+    if(document.body.dataset.view==="wo")toast("⏱ Τέλος διαλείμματος!");
+    setTimeout(()=>{restBar.classList.add("hide");restBar.classList.remove("rb-done")},4000)}
+}
+function restStart(){
+  restFired=false;restBar.classList.remove("hide","rb-done");
+  restEnd=Date.now()+(Number(S.restSec)||90)*1000;
+  clearInterval(restTick);restTick=setInterval(restLoop,250);restLeft();
+}
+restBar.onclick=e=>{
+  const b=e.target.closest("[data-rest]");if(!b)return;const a=b.dataset.rest;
+  if(a==="skip"){clearInterval(restTick);restBar.classList.add("hide");return}
+  restEnd+=(a==="+15"?15000:-15000);restLeft();
+};
+document.addEventListener("visibilitychange",()=>{if(!restBar.classList.contains("hide")&&!restFired)restLoop()});
+document.addEventListener("click",e=>{
+  const rl=e.target.closest&&e.target.closest("[data-rest-len]");
+  if(rl){S.restSec=+rl.dataset.restLen;save();renderWo();return}
+  if(e.target.closest&&e.target.closest("[data-rest-go]"))restStart();
+});
+function applyHealthText(raw,k){
+  const D=dayData(k),t=String(raw||"");let st=null,hr=null,kg=null,m;
+  if((m=t.match(/(?:steps|βήματα|βηματα)\D{0,3}(\d[\d.,]*)/i)))st=m[1].replace(/[.,]/g,"");
+  if((m=t.match(/(?:hr|bpm|παλμ\S*|heart)\D{0,3}(\d{2,3})/i)))hr=m[1];
+  if((m=t.match(/(?:kg|βάρος|weight)\D{0,3}(\d{2,3}(?:[.,]\d+)?)/i)))kg=m[1].replace(",",".");
+  if(st==null&&hr==null&&kg==null){const n=t.match(/\d+/g)||[];if(n[0]){st=n[0];if(n[1])hr=n[1]}}
+  if(st==null&&hr==null&&kg==null)return null;
+  if(st!=null)D.steps=st;if(hr!=null)D.hr=hr;if(kg!=null)D.kg=kg;save();
+  return [st!=null?(+st).toLocaleString("el-GR")+" βήματα":"",hr!=null?hr+" bpm":"",kg!=null?kg+" kg":""].filter(Boolean).join(" · ");
+}
+async function pasteHealth(k,after){
+  let txt="";try{txt=(navigator.clipboard&&navigator.clipboard.readText)?await navigator.clipboard.readText():""}catch(e){}
+  let r=applyHealthText(txt,k);
+  if(!r){const man=prompt("Επικόλλησε ή γράψε βήματα και παλμούς (π.χ. 8500, 72):");if(man)r=applyHealthText(man,k)}
+  if(r){toast("Περάστηκαν: "+r);if(after)after()}else toast("Δεν βρέθηκαν αριθμοί.");
+}
+(function(){try{
+  const p=new URLSearchParams((location.search||"").replace(/^\?/,"")+"&"+(location.hash||"").replace(/^#\/?\??/,""));
+  const raw=["steps","hr","kg"].filter(x=>p.get(x)).map(x=>x+"="+p.get(x)).join(" ");
+  if(raw){const dk=/^\d{4}-\d{2}-\d{2}$/.test(p.get("date")||"")?p.get("date"):todayKey();
+    const r=applyHealthText(raw,dk);history.replaceState(null,"",location.pathname);
+    if(r)setTimeout(()=>toast("Από Υγεία: "+r),500)}
+}catch(e){}})();
+window.__J={get S(){return S},applyRemote(r){try{const prev=localStorage.getItem("justice-v1");if(prev)localStorage.setItem("justice-v1-prev",prev)}catch(e){}const ph=S.photos;S=r;S.photos=ph||{};normS();try{localStorage.setItem("justice-v1",JSON.stringify(S))}catch(e){}soft(()=>{renderToday();renderCal();renderWo();renderDiet();renderShop()})}};
+renderToday();renderCal();renderWo();renderDiet();renderShop();if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyD9rjDixZmLlvXvNPuKKxuwNTTTVKAMhj4",authDomain:"forge-f4f4e.firebaseapp.com",projectId:"forge-f4f4e",storageBucket:"forge-f4f4e.firebasestorage.app",messagingSenderId:"657699330330",appId:"1:657699330330:web:7a597be0140a888ad9b4a3"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),J=window.__J;
+let user=null,unsub=null,timer=null,status="",dirty=false;
+const $=q=>document.querySelector(q);
+const MSG={"auth/invalid-credential":"Λάθος email ή κωδικός.","auth/invalid-email":"Μη έγκυρο email.","auth/email-already-in-use":"Υπάρχει ήδη λογαριασμός. Πάτα Σύνδεση.","auth/weak-password":"Ο κωδικός θέλει τουλάχιστον 6 χαρακτήρες.","auth/network-request-failed":"Δεν υπάρχει σύνδεση στο internet.","auth/operation-not-allowed":"Ενεργοποίησε το Email/Password στο Firebase Authentication."};
+const setSt=m=>{status=m;const e=$("#sync-status");if(e)e.textContent=m};
+function pack(){const o=Object.assign({},J.S);delete o.photos;return JSON.stringify(o)}
+function push(){if(!user||!dirty)return;clearTimeout(timer);timer=setTimeout(async()=>{try{setSt("Συγχρονισμός…");await setDoc(doc(db,"users",user.uid),{json:pack(),ts:J.S._ts||Date.now()});dirty=false;setSt("✓ Συγχρονίστηκε")}catch(e){setSt("Εκτός σύνδεσης. Θα ξαναδοκιμάσω.")}},1200)}
+window.__push=()=>{dirty=true;push()};
+window.addEventListener("online",push);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)push()});
+function listen(){unsub=onSnapshot(doc(db,"users",user.uid),snap=>{
+  if(snap.metadata.hasPendingWrites)return;
+  if(!snap.exists()){dirty=true;push();return}
+  let r;try{r=JSON.parse(snap.data().json)}catch(e){return}
+  const lt=J.S._ts||0,rt=r._ts||0;
+  if(rt>lt){J.applyRemote(r);setSt("✓ Ενημερώθηκε από το cloud")}
+  else if(lt>rt){dirty=true;push()}
+  else setSt("✓ Συγχρονισμένο");
+},()=>setSt("Σφάλμα βάσης. Έλεγξε τους κανόνες Firestore."))}
+function render(){const b=$("#sync-box");if(!b)return;
+  if(user){
+    b.innerHTML=`<b>☁ Συγχρονισμός</b><div class="sub" style="margin:4px 0">Συνδεδεμένος: ${user.email}</div><div class="sub" id="sync-status">${status}</div><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn-s" id="sy-now">Συγχρονισμός τώρα</button><button class="btn-s" id="sy-out">Αποσύνδεση</button></div>`;
+    $("#sy-now").onclick=()=>{dirty=true;push()};$("#sy-out").onclick=()=>signOut(auth);
+  }else{
+    b.innerHTML=`<b>☁ Συγχρονισμός ανάμεσα σε συσκευές</b><p class="sub" style="margin:4px 0 8px">Συνδέσου για να βλέπεις τα ίδια δεδομένα σε κάθε συσκευή. Οι φωτογραφίες γευμάτων μένουν μόνο στη συσκευή.</p><input type="email" id="sy-em" placeholder="Email" autocomplete="email" style="width:100%;margin-bottom:6px"><input type="password" id="sy-pw" placeholder="Κωδικός (τουλάχιστον 6 χαρακτήρες)" autocomplete="current-password" style="width:100%;margin-bottom:8px"><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="sy-in">Σύνδεση</button><button class="btn-s" id="sy-new">Δημιουργία λογαριασμού</button></div><div class="sub" id="sync-status" style="margin-top:6px"></div>`;
+    const go=async mk=>{try{setSt("…");await (mk?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,$("#sy-em").value.trim(),$("#sy-pw").value)}catch(x){setSt(MSG[x.code]||"Σφάλμα: "+x.code)}};
+    $("#sy-in").onclick=()=>go(false);$("#sy-new").onclick=()=>go(true);
+  }}
+window.__syncUI=render;
+onAuthStateChanged(auth,u=>{user=u;if(unsub){unsub();unsub=null}if(u){setSt("Σύνδεση…");listen()}else setSt("");render()});
+render();
+</script></body>
+</html>
